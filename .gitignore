@@ -1,0 +1,4 @@
+fc27_sync_log.txt
+__pycache__/
+*.tmp
+.DS_Store
