@@ -138,18 +138,64 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .heroText{z-index:1;min-width:0;flex:1 1 auto}
 .heroRight{flex:0 0 auto}
 @media(max-width:760px){.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.heroRight{margin:0}#who{max-width:100%}.whoWrap{max-width:100%;min-width:0}}
+.short{display:none}
+.spanLbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+ .nav{padding:10px 12px 8px}
+ nav{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:5px}
+ nav button{padding:8px 7px;font-size:11px;letter-spacing:.03em;white-space:nowrap}
+ .hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"eye gauge" "name gauge" "badges badges";row-gap:4px;column-gap:10px;padding:14px}
+ .heroText{display:contents}
+ .eyebrow{grid-area:eye;align-self:end}
+ .whoWrap{grid-area:name;align-self:start}
+ .badges{grid-area:badges;margin-top:10px;justify-content:space-between;gap:5px;overflow:visible}
+ .heroRight{grid-area:gauge;align-self:center}
+ .gauge{width:78px;height:78px}.gauge b{font-size:16px}
+ .long,.ic{display:none}.short{display:inline}
+ .badge{font-size:10px;letter-spacing:.04em;padding:6px 8px;flex:1 1 auto;text-align:center}
+ .span{grid-template-columns:auto 1fr;margin-top:14px}
+ .span select{padding:8px 10px;letter-spacing:.02em}
+ .spanLbl{font-size:11px}
+}
+@media(max-width:360px){nav button{font-size:10px;padding:7px 5px}.badge{font-size:9px;padding:5px 5px}}
+.heroRight{display:flex;gap:14px}
+.gauge.pg{background:conic-gradient(#e8f7e1 calc(var(--p)*1%),#24302f 0)}
+.gauge{transition:none}
+@media(max-width:760px){
+ .heroRight{gap:6px}
+ .gauge{width:66px;height:66px}.gauge:before{inset:6px}.gauge b{font-size:14px}.gauge small{font-size:6.5px;letter-spacing:.02em}
+ .hero h1.whoWrap{font-size:clamp(18px,5.6vw,26px)}
+}
+@media(max-width:360px){.gauge{width:58px;height:58px}.gauge b{font-size:12px}}
+nav{flex:1 1 auto;display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:6px}
+nav button{width:100%;text-align:center}
+.vsGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.vs{text-align:center;min-width:0}
+.vsDial{--c:var(--green);width:100%;max-width:120px;aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#24302f 0)}
+.vsDial.down{--c:#f0a24c}.vsDial.na{background:#24302f}
+.vsDial:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#10171a}
+.vsDial>div{position:relative}.vsDial b{display:block;font-size:20px}.vsDial small{color:var(--muted);font-size:10px}
+.vsDial .tick{position:absolute;inset:0;transform:rotate(calc(var(--s)*3.6deg));pointer-events:none}
+.vsDial .tick:before{content:"";position:absolute;left:50%;top:-3px;width:3px;height:15px;margin-left:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 6px #000}
+.vsLbl{margin-top:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.vsSub{font-size:11px;color:var(--muted);margin-top:3px}.vsSub.pos{color:var(--green)}.vsSub.neg{color:#f0a24c}
+.vsKey{font-size:12px;margin:16px 0 0}.kp,.ks{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);vertical-align:-1px}.ks{background:#fff;width:3px;border-radius:2px}
+@media(max-width:1050px){.vsGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.vsGrid{grid-template-columns:repeat(3,1fr);gap:12px 8px}.vsDial b{font-size:15px}.vsDial small{font-size:8.5px}.vsDial:before{inset:7px}.vsLbl{font-size:9.5px;letter-spacing:.03em}.vsSub{font-size:10px}nav{gap:5px}nav button{padding:8px 4px}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
-<nav aria-label="Main navigation"><button class="active" data-tab="overview">Overview</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
+<nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="heroText"><div class="eyebrow">STICKY BOOTZ · FC 27 Pro Clubs</div><h1 class="whoWrap"><select id="who" aria-label="Choose player"><option>that59FIFTYguy</option></select><span class="caret" aria-hidden="true">▾</span><span id="whoMeasure" aria-hidden="true"></span></h1>
-<div class="badges"><span class="badge">🎮 Xbox</span><span class="badge">Club rating: 1,523</span><span class="badge">Best division: 2</span><span class="badge">⭐ Well Known</span></div></div>
-<div class="heroRight"><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN RATE</small></div></div></div></section>
+<div class="badges"><span class="badge"><span class="ic">🎮 </span>Xbox</span><span class="badge"><span class="long">Club rating: </span><span class="short">Rating </span>1,523</span><span class="badge"><span class="long">Best division: </span><span class="short">Best div </span>2</span><span class="badge"><span class="ic">⭐ </span>Well Known</span></div></div>
+<div class="heroRight"><div class="gauge pg" style="--p:0" id="pGauge"><div><b id="pGaugeVal">–</b><small>PLAYER WIN</small></div></div><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN</small></div></div></div></section>
 
-<div class="span"><span class="muted">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
+<div class="span"><span class="spanLbl">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
 <div class="grid">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
+<article class="card"><h2>Recent Form <span class="tag g">LIVE · LAST 10</span><span class="tag" id="logTag">0 SAVED</span></h2><div id="miniSummary"></div></article>
+<article class="card wide"><h2>Player vs Squad <span class="tag g">LIVE</span><span class="tag">SAME TIME SPAN</span></h2><div class="vsGrid" id="vsGrid"></div><p class="muted vsKey"><span class="kp"></span> player &nbsp; <span class="ks"></span> squad average &nbsp;·&nbsp; squad = every STICKY BOOTZ player's average in the saved matches</p></article>
 <article class="card"><h2>Club Career Summary <span class="tag g">VERIFIED SCREENSHOT</span></h2>
 <div class="stats"><div class="stat"><strong data-count="447">0</strong><small>Matches</small></div><div class="stat"><strong data-count="1201">0</strong><small>Goals scored</small></div><div class="stat"><strong data-count="1246">0</strong><small>Conceded</small></div><div class="stat"><strong data-count="193" style="color:var(--green)">0</strong><small>Wins</small></div><div class="stat"><strong data-count="50" style="color:var(--gold)">0</strong><small>Draws</small></div><div class="stat"><strong data-count="204" style="color:var(--red)">0</strong><small>Losses</small></div></div>
 <div class="row"><span>Win rate</span><b>43.2%</b></div><div class="meter"><i data-w="43.2"></i></div>
@@ -159,7 +205,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="row"><span>Goals</span><b>3</b></div><div class="row"><span>Assists</span><b>6</b></div><div class="row"><span>Goal contributions</span><b>9</b></div><div class="row"><span>Wins</span><b>4 / 10</b></div>
 <div class="row"><span>Pass completion</span><b>170 / 265 · 64%</b></div><div class="meter"><i data-w="64"></i></div>
 <div class="row"><span>Shots converted</span><b>3 / 13 · 23%</b></div><div class="meter"><i data-w="23"></i></div></article>
-<article class="card"><h2>Your Logged Matches <span class="tag" id="logTag">0 LOGGED</span></h2><div id="miniSummary"></div></article>
+
 <article class="card wide"><h2>Performance Snapshot <span class="tag">PER MATCH · LAST 10</span></h2>
 <div class="stats"><div class="stat"><strong>0.30</strong><small>Goals</small></div><div class="stat"><strong>0.60</strong><small>Assists</small></div><div class="stat"><strong style="color:var(--green)">0.90</strong><small>G+A</small></div></div>
 <p class="muted">Assist-heavy profile: you set up twice as many goals as you score in this sample.</p></article>
@@ -233,7 +279,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SNAP={m:10,r:7.69,w:4,g:3,a:6,pm:170,pa:265,sg:3,sh:13};
 const ME='that59FIFTYguy';let matches=[];const who=()=>$('#who').value;
-function view(){const v=$('#span').value,w=who().toLowerCase(),pm=matches.filter(m=>(m.player||ME).toLowerCase()===w);if(v==='all')return pm;const now=new Date();let from;if(v==='month')from=new Date(now.getFullYear(),now.getMonth(),1);else if(v==='season')from=new Date(now.getMonth()>=8?now.getFullYear():now.getFullYear()-1,8,1);else from=new Date(now-v*864e5);return pm.filter(m=>new Date(m.date.replace(' ','T'))>=from)}
+function view(){const w=who().toLowerCase();return squadView().filter(m=>(m.player||ME).toLowerCase()===w)}
+function squadView(){const v=$('#span').value,pm=matches;if(v==='all')return pm;const now=new Date();let from;if(v==='month')from=new Date(now.getFullYear(),now.getMonth(),1);else if(v==='season')from=new Date(now.getMonth()>=8?now.getFullYear():now.getFullYear()-1,8,1);else from=new Date(now-v*864e5);return pm.filter(m=>new Date(m.date.replace(' ','T'))>=from)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function animate(){
   $$('[data-count]').forEach(el=>{const t=+el.dataset.count,st=performance.now();const f=n=>{const p=Math.min((n-st)/1100,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
@@ -255,12 +302,32 @@ function barChart(){
 const emptyLog='<div class="empty"><div style="font-size:40px">📈</div><strong>No matches logged yet</strong><div>New games load automatically once the club match saver picks them up.</div></div>';
 function fitWho(){const m=$('#whoMeasure'),w=$('#who');m.textContent=w.value;w.style.width=(m.offsetWidth+6)+'px'}
 window.addEventListener('resize',fitWho);
+function vsSquad(){
+  const all=squadView(),me=who().toLowerCase(),by={};all.forEach(m=>{const k=(m.player||ME).toLowerCase();(by[k]=by[k]||[]).push(m)});
+  const gf=m=>{const x=String(m.score||'').split('-');return x.length===2?+x[0]||0:0};
+  const metrics=[
+   {k:'Avg rating',f:L=>L.reduce((t,m)=>t+m.rating,0)/L.length,max:10,fmt:v=>v.toFixed(2)},
+   {k:'Goal involvement',sub:'share of team goals',f:L=>{const tg=L.reduce((t,m)=>t+gf(m),0);return tg?L.reduce((t,m)=>t+m.g+m.a,0)/tg*100:null},max:100,fmt:v=>Math.round(v)+'%'},
+   {k:'Pass completion',f:L=>{const a=L.reduce((t,m)=>t+m.pa,0);return a?L.reduce((t,m)=>t+m.pm,0)/a*100:null},max:100,fmt:v=>Math.round(v)+'%'},
+   {k:'Shot conversion',f:L=>{const a=L.reduce((t,m)=>t+m.sh,0);return a?L.reduce((t,m)=>t+m.g,0)/a*100:null},max:100,fmt:v=>Math.round(v)+'%'},
+   {k:'Tackles / match',f:L=>L.reduce((t,m)=>t+(m.tk||0),0)/L.length,max:null,fmt:v=>v.toFixed(1)},
+   {k:'Man of the Match',sub:'% of games',f:L=>L.reduce((t,m)=>t+(m.mom?1:0),0)/L.length*100,max:100,fmt:v=>Math.round(v)+'%'}];
+  const mine_=by[me]||[];
+  if(!mine_.length){$('#vsGrid').innerHTML='<div class="empty" style="grid-column:1/-1;min-height:140px"><strong>No saved matches for this player</strong><div>Try another time span.</div></div>';return}
+  $('#vsGrid').innerHTML=metrics.map(M=>{
+    const pv=M.f(mine_),sq=Object.values(by).map(M.f).filter(v=>v!=null&&isFinite(v)),sv=sq.length?sq.reduce((a,b)=>a+b,0)/sq.length:null;
+    if(pv==null||!isFinite(pv))return `<div class="vs"><div class="vsDial na"><div><b>–</b></div></div><div class="vsLbl">${M.k}</div><div class="vsSub">not enough data</div></div>`;
+    const max=M.max||Math.max(pv,sv||0,0.1)*1.4,pp=Math.min(pv/max*100,100),sp=sv==null?null:Math.min(sv/max*100,100),d=sv==null?0:pv-sv,up=d>=0;
+    return `<div class="vs"><div class="vsDial ${up?'up':'down'}" style="--p:${pp};--s:${sp??-10}"><i class="tick"></i><div><b>${M.fmt(pv)}</b><small>${sv==null?'':'squad '+M.fmt(sv)}</small></div></div><div class="vsLbl">${M.k}</div><div class="vsSub ${sv==null?'':up?'pos':'neg'}">${sv==null?(M.sub||''):(up?'▲ ':'▼ ')+(M.max===100?Math.round(Math.abs(d))+' pts':M.fmt(Math.abs(d)))+' vs squad'}</div></div>`}).join('');
+}
 function render(){
   fitWho();
   const all=matches,matches_=view();$('#spanInfo').textContent=all.length?`${matches_.length} of ${all.length} matches in view`:'';{const matches=matches_;
-  $('#logTag').textContent=matches.length+' LOGGED';
+  $('#logTag').textContent=matches.length+' SAVED';
   const tot=matches.reduce((o,m)=>(o.g+=m.g,o.a+=m.a,o.r+=m.rating,o.w+=m.res==='W'?1:0,o),{g:0,a:0,r:0,w:0});
-  $('#miniSummary').innerHTML=matches.length?`<div class="big">${(tot.r/matches.length).toFixed(2)}</div><div class="muted">Average rating · ${matches.length} logged</div><div class="row"><span>Goals</span><b>${tot.g}</b></div><div class="row"><span>Assists</span><b>${tot.a}</b></div><div class="row"><span>Win rate</span><b>${(tot.w/matches.length*100).toFixed(1)}%</b></div>`:`<div class="empty" style="min-height:220px"><div style="font-size:38px">📝</div><strong>No matches yet</strong><div>New games load automatically from the club match saver.</div></div>`;
+  {const L=matches.slice(-10),n=L.length,sum=f=>L.reduce((t,m)=>t+f(m),0);const W=sum(m=>m.res==='W'?1:0),D=sum(m=>m.res==='D'?1:0),Lo=n-W-D,pm=sum(m=>m.pm),pa=sum(m=>m.pa),g=sum(m=>m.g),a=sum(m=>m.a),sh=sum(m=>m.sh);
+  $('#miniSummary').innerHTML=n?`<div class="big">${(sum(m=>m.rating)/n).toFixed(2)}</div><div class="muted">Average rating · last ${n} match${n>1?'es':''}</div><div class="row"><span>Form</span><b>${L.slice(-5).map(m=>`<span class="res ${m.res}">${m.res}</span>`).join(' ')}</b></div><div class="row"><span>Record</span><b>${W}W · ${D}D · ${Lo}L</b></div><div class="row"><span>Goals · Assists</span><b>${g} · ${a}</b></div><div class="row"><span>G+A / match</span><b>${((g+a)/n).toFixed(2)}</b></div><div class="row"><span>Pass completion</span><b>${pa?Math.round(pm/pa*100)+'%':'–'}</b></div><div class="row"><span>Shots converted</span><b>${sh?`${g} / ${sh} · ${Math.round(g/sh*100)}%`:'–'}</b></div>`:`<div class="empty" style="min-height:200px"><div style="font-size:38px">📈</div><strong>No matches yet</strong><div>New games load automatically from the club match saver.</div></div>`;
+  const all_=matches.length,aw=matches.filter(m=>m.res==='W').length,pv=all_?aw/all_*100:0;$('#pGauge').style.setProperty('--p',pv);$('#pGaugeVal').textContent=all_?pv.toFixed(0)+'%':'–';}
   const gl=$('#goLog');if(gl)gl.addEventListener('click',()=>activate('log'));
   $('#logTable').innerHTML=matches.length?`<table class="table"><thead><tr><th>#</th><th>DATE</th><th>POS</th><th>RES</th><th>SCORE</th><th>RATING</th><th>G</th><th>A</th><th>SHOTS (ON)</th><th>PASSES</th><th></th></tr></thead><tbody>${matches.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.date)}</td><td>${esc(m.pos)}</td><td><span class="res ${m.res}">${m.res}</span></td><td>${esc(m.score||'')}${m.opponent?' vs '+esc(m.opponent):''}</td><td><b>${m.rating.toFixed(1)}</b></td><td>${m.g}</td><td>${m.a}</td><td>${m.sh}${m.sot===''?'':` (${m.sot})`}</td><td>${m.pm}/${m.pa}${m.pa?` · ${Math.round(m.pm/m.pa*100)}%`:''}</td><td><button class="ghost" style="padding:4px 9px" data-del="${esc(m.id)}" type="button">✕</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nothing logged yet.</p>';
   $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{matches=matches.filter(x=>x.id!==b.dataset.del);render()}));
@@ -274,7 +341,7 @@ function render(){
     const b=[...matches].sort((x,y)=>y.rating-x.rating||(y.g+y.a)-(x.g+x.a))[0];
     $('#best').innerHTML=`<div class="big">${b.rating.toFixed(1)}</div><div class="muted">${esc(b.date)} · ${esc(b.pos)} · <span class="res ${b.res}">${b.res}</span></div><div class="row"><span>Goals</span><b>${b.g}</b></div><div class="row"><span>Assists</span><b>${b.a}</b></div><div class="row"><span>Shots</span><b>${b.sh}</b></div>`;
   }
-  }renderCard();
+  }renderCard();vsSquad();
 }
 function renderCard(){const s=mine(),ovr=Math.round(s.r*10),d=(x,y)=>y?x/y:0;$('#fut').innerHTML=`<div class="ovr">${ovr}</div><div class="pos">${esc($('#cardPos').value)}</div><div style="margin-top:6px;font-size:20px">🎮</div><div class="face">⚽</div><div class="nm">${esc(who().toUpperCase())}</div><div class="fs"><div><b>${d(s.g,s.m).toFixed(2)}</b>GPM</div><div><b>${d(s.a,s.m).toFixed(2)}</b>APM</div><div><b>${Math.round(d(s.w,s.m)*100)}%</b>WIN</div><div><b>${s.pa?Math.round(s.pm/s.pa*100):0}%</b>PAS</div><div><b>${s.sh?Math.round(s.sg/s.sh*100):0}%</b>CNV</div><div><b>${s.m}</b>MP</div></div><div style="position:absolute;bottom:42px;inset-inline:0;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px">FC27 CLUBS · ${s.src.toUpperCase()}</div>`}
 $('#cardPos').addEventListener('change',renderCard);$('#span').addEventListener('change',render);$('#who').addEventListener('change',render);
@@ -287,7 +354,7 @@ form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form)
   matches.push(m);matches.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);$('#formMsg').textContent='✓ Match added';['g','a','sh','sot','pm','pa'].forEach(k=>form[k].value=0);form.rating.value='';render()});
 const COLS=['id','date','pos','res','rating','g','a','sh','sot','pm','pa','score','opponent'];
 $('#exportBtn').addEventListener('click',()=>{if(!matches.length){$('#formMsg').textContent='Nothing to export yet.';return}const csv=[COLS.join(','),...matches.map(m=>COLS.map(c=>m[c]).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fc27_matches.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-$('#importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(s=>s.trim());const have=new Set(matches.map(m=>m.id));let added=0,dup=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id)){dup++;return}have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);fillWho();$('#formMsg').textContent=`✓ Imported ${added} new matches${dup?` (${dup} already loaded)`:''}`;render();e.target.value=''})});
+$('#importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(s=>s.trim());const have=new Set(matches.map(m=>m.id));let added=0,dup=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id)){dup++;return}have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);fillWho();$('#formMsg').textContent=`✓ Imported ${added} new matches${dup?` (${dup} already loaded)`:''}`;render();e.target.value=''})});
 $('#clearBtn').addEventListener('click',()=>{if(matches.length&&confirm('Clear all logged matches?')){matches=[];render()}});
 const parsePair=s=>{const m=String(s||'').match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null};
 $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),R={tag:f.get('tag'),m:+f.get('m'),r:+f.get('r'),w:+f.get('w'),g:+f.get('g'),a:+f.get('a')},p=parsePair(f.get('p')),s=parsePair(f.get('s')),Me=mine();
@@ -296,7 +363,7 @@ $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new For
   let mw=0,rw=0;const body=rows.map(([l,a,b,d,u=''])=>{const A=a>b,B=b>a;mw+=A;rw+=B;return `<div class="a ${A?'win':''}">${a.toFixed(d)}${u}</div><div class="lbl">${l}</div><div class="${B?'win':''}">${b.toFixed(d)}${u}</div>`}).join('');
   $('#h2h').innerHTML=`<div class="h2h"><div class="a head">${esc(who())}<div class="muted">${Me.m} matches · ${Me.src}</div></div><div class="lbl">VS</div><div class="head">${esc(R.tag)}<div class="muted">${R.m} matches · entered by you</div></div>${body}</div><div class="notice" style="text-align:center;font-size:15px">Categories won: <b style="color:var(--green)">${mw}</b> – <b>${rw}</b> · ${mw>rw?'🔥 '+esc(who())+' takes it':mw<rw?esc(R.tag)+' edges it':'Dead even'}${Math.min(Me.m,R.m)<10?' · small sample, take it with a grain of salt':''}</div>`});
 fillWho();render();animate();setTimeout(fitWho,50);
-function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
-if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · club data through ${last}`:''}).catch(()=>{})}
+function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
+if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · updated ${last}`:''}).catch(()=>{})}
 })();
 </script></body></html>

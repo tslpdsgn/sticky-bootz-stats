@@ -18,7 +18,6 @@ MATCH_TYPES = ["leagueMatch", "playoffMatch"]   # add "friendlyMatch" to include
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "fc27_matches.csv")
 LOG_PATH = os.path.join(HERE, "fc27_sync_log.txt")
-AUTO_PUSH = False  # True = upload new matches to GitHub automatically (see README)
 # -------------------------------------------------------------------------
 
 BASE = "https://proclubs.ea.com/api/fc/"
@@ -150,19 +149,6 @@ def main():
         w.writerows(ordered)
     os.replace(tmp, CSV_PATH)
     log(f"OK: {added} new player-match line(s) saved, {len(ordered)} total.")
-    if AUTO_PUSH and added:
-        push()
-
-def push():
-    import subprocess
-    try:
-        run = lambda *a: subprocess.run(["git", "-C", HERE, *a], check=True, capture_output=True, text=True, timeout=60)
-        run("add", "fc27_matches.csv")
-        run("commit", "-m", f"Match update {datetime.now():%Y-%m-%d %H:%M}")
-        run("push")
-        log("Uploaded to GitHub.")
-    except Exception as e:
-        log(f"GitHub upload skipped: {getattr(e, 'stderr', '') or e}")
 
 if __name__ == "__main__":
     try:
