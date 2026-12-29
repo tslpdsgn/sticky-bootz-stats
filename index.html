@@ -167,7 +167,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero h1.whoWrap{font-size:clamp(18px,5.6vw,26px)}
 }
 @media(max-width:360px){.gauge{width:58px;height:58px}.gauge b{font-size:12px}}
-<<<<<<< HEAD
 nav{flex:1 1 auto;display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:6px}
 nav button{width:100%;text-align:center}
 .vsGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
@@ -183,29 +182,20 @@ nav button{width:100%;text-align:center}
 .vsKey{font-size:12px;margin:16px 0 0}.kp,.ks{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);vertical-align:-1px}.ks{background:#fff;width:3px;border-radius:2px}
 @media(max-width:1050px){.vsGrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.vsGrid{grid-template-columns:repeat(3,1fr);gap:12px 8px}.vsDial b{font-size:15px}.vsDial small{font-size:8.5px}.vsDial:before{inset:7px}.vsLbl{font-size:9.5px;letter-spacing:.03em}.vsSub{font-size:10px}nav{gap:5px}nav button{padding:8px 4px}}
-=======
->>>>>>> a79f3c2919051dcc3aebf8497917990d30d0489a
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
 <nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="heroText"><div class="eyebrow">STICKY BOOTZ · FC 27 Pro Clubs</div><h1 class="whoWrap"><select id="who" aria-label="Choose player"><option>that59FIFTYguy</option></select><span class="caret" aria-hidden="true">▾</span><span id="whoMeasure" aria-hidden="true"></span></h1>
 <div class="badges"><span class="badge"><span class="ic">🎮 </span>Xbox</span><span class="badge"><span class="long">Club rating: </span><span class="short">Rating </span>1,523</span><span class="badge"><span class="long">Best division: </span><span class="short">Best div </span>2</span><span class="badge"><span class="ic">⭐ </span>Well Known</span></div></div>
-<<<<<<< HEAD
-<div class="heroRight"><div class="gauge pg" style="--p:0" id="pGauge"><div><b id="pGaugeVal">–</b><small>PLAYER WIN</small></div></div><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN</small></div></div></div></section>
-=======
 <div class="heroRight"><div class="gauge pg" style="--p:0" id="pGauge"><div><b id="pGaugeVal">–</b><small>PLAYER WIN %</small></div></div><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN %</small></div></div></div></section>
->>>>>>> a79f3c2919051dcc3aebf8497917990d30d0489a
 
 <div class="span"><span class="spanLbl">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
 <div class="grid">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
 <article class="card"><h2>Recent Form <span class="tag g">LIVE · LAST 10</span><span class="tag" id="logTag">0 SAVED</span></h2><div id="miniSummary"></div></article>
-<<<<<<< HEAD
 <article class="card wide"><h2>Player vs Squad <span class="tag g">LIVE</span><span class="tag">SAME TIME SPAN</span></h2><div class="vsGrid" id="vsGrid"></div><p class="muted vsKey"><span class="kp"></span> player &nbsp; <span class="ks"></span> squad average &nbsp;·&nbsp; squad = every STICKY BOOTZ player's average in the saved matches</p></article>
-=======
->>>>>>> a79f3c2919051dcc3aebf8497917990d30d0489a
 <article class="card"><h2>Club Career Summary <span class="tag g">VERIFIED SCREENSHOT</span></h2>
 <div class="stats"><div class="stat"><strong data-count="447">0</strong><small>Matches</small></div><div class="stat"><strong data-count="1201">0</strong><small>Goals scored</small></div><div class="stat"><strong data-count="1246">0</strong><small>Conceded</small></div><div class="stat"><strong data-count="193" style="color:var(--green)">0</strong><small>Wins</small></div><div class="stat"><strong data-count="50" style="color:var(--gold)">0</strong><small>Draws</small></div><div class="stat"><strong data-count="204" style="color:var(--red)">0</strong><small>Losses</small></div></div>
 <div class="row"><span>Win rate</span><b>43.2%</b></div><div class="meter"><i data-w="43.2"></i></div>
@@ -373,11 +363,8 @@ $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new For
   let mw=0,rw=0;const body=rows.map(([l,a,b,d,u=''])=>{const A=a>b,B=b>a;mw+=A;rw+=B;return `<div class="a ${A?'win':''}">${a.toFixed(d)}${u}</div><div class="lbl">${l}</div><div class="${B?'win':''}">${b.toFixed(d)}${u}</div>`}).join('');
   $('#h2h').innerHTML=`<div class="h2h"><div class="a head">${esc(who())}<div class="muted">${Me.m} matches · ${Me.src}</div></div><div class="lbl">VS</div><div class="head">${esc(R.tag)}<div class="muted">${R.m} matches · entered by you</div></div>${body}</div><div class="notice" style="text-align:center;font-size:15px">Categories won: <b style="color:var(--green)">${mw}</b> – <b>${rw}</b> · ${mw>rw?'🔥 '+esc(who())+' takes it':mw<rw?esc(R.tag)+' edges it':'Dead even'}${Math.min(Me.m,R.m)<10?' · small sample, take it with a grain of salt':''}</div>`});
 fillWho();render();animate();setTimeout(fitWho,50);
-<<<<<<< HEAD
 function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
-=======
-function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
->>>>>>> a79f3c2919051dcc3aebf8497917990d30d0489a
+function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
 if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · updated ${last}`:''}).catch(()=>{})}
 })();
 </script></body></html>
