@@ -18,6 +18,7 @@ MATCH_TYPES = ["leagueMatch", "playoffMatch"]   # add "friendlyMatch" to include
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "fc27_matches.csv")
 LOG_PATH = os.path.join(HERE, "fc27_sync_log.txt")
+AUTO_PUSH = False  # True = upload new matches to GitHub automatically (see README)
 # -------------------------------------------------------------------------
 
 BASE = "https://proclubs.ea.com/api/fc/"
@@ -79,9 +80,65 @@ def find_club_id():
     for c in results:
         name = (c.get("clubName") or (c.get("clubInfo") or {}).get("name") or "").strip()
         if name.lower() == CLUB_NAME.lower():
+            global CLUB_SEARCH
+            CLUB_SEARCH = c
             return str(c.get("clubId") or (c.get("clubInfo") or {}).get("clubId"))
     names = [c.get("clubName") for c in results]
     raise SystemExit(f"Couldn't find a club named exactly '{CLUB_NAME}'. Close matches: {names}")
+
+CLUB_SEARCH = {}
+
+def hexcolor(v):
+    try:
+        return "#%06x" % (int(v) & 0xFFFFFF)
+    except (TypeError, ValueError):
+        return None
+
+def region(n):
+    try:
+        n, code = int(n), ""
+        while n > 0:
+            code = chr(n % 256) + code
+            n //= 256
+        return code
+    except (TypeError, ValueError):
+        return ""
+
+def save_club(club_id):
+    """Writes club.json: name, kit colours, division, rating and record for the site."""
+    info = CLUB_SEARCH.get("clubInfo") or {}
+    try:
+        info = (get("clubs/info", clubIds=club_id) or {}).get(club_id) or info
+    except Exception:
+        pass
+    overall = {}
+    try:
+        o = get("clubs/overallStats", clubIds=club_id) or []
+        overall = o[0] if o else {}
+    except Exception:
+        pass
+    kit = info.get("customKit") or {}
+    src = {**CLUB_SEARCH, **{k: v for k, v in overall.items() if v not in (None, "")}}
+    def n(k):
+        try:
+            return int(float(src.get(k)))
+        except (TypeError, ValueError):
+            return None
+    club = {
+        "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "name": info.get("name") or CLUB_SEARCH.get("clubName") or CLUB_NAME,
+        "colors": [c for c in (hexcolor(kit.get(f"kitColor{i}")) for i in range(1, 5)) if c],
+        "crestColor": hexcolor(kit.get("crestColor")),
+        "region": region(info.get("regionId")),
+        "currentDivision": n("currentDivision"),
+        "bestDivision": n("bestDivision"),
+        "reputationTier": n("reputationtier"),
+        "skillRating": n("skillRating"),
+        "gamesPlayed": n("gamesPlayed"), "wins": n("wins"), "ties": n("ties"), "losses": n("losses"),
+        "goals": n("goals"), "goalsAgainst": n("goalsAgainst"), "promotions": n("promotions"),
+    }
+    with open(os.path.join(HERE, "club.json"), "w") as f:
+        json.dump(club, f, indent=1)
 
 def load_existing():
     if not os.path.exists(CSV_PATH):
@@ -97,6 +154,10 @@ def load_existing():
 
 def main():
     club_id = find_club_id()
+    try:
+        save_club(club_id)
+    except Exception as e:
+        log(f"Club info skipped: {e}")
     rows = load_existing()
     added = 0
     for mtype in MATCH_TYPES:
@@ -149,6 +210,19 @@ def main():
         w.writerows(ordered)
     os.replace(tmp, CSV_PATH)
     log(f"OK: {added} new player-match line(s) saved, {len(ordered)} total.")
+    if AUTO_PUSH and added:
+        push()
+
+def push():
+    import subprocess
+    try:
+        run = lambda *a: subprocess.run(["git", "-C", HERE, *a], check=True, capture_output=True, text=True, timeout=60)
+        run("add", "fc27_matches.csv", "club.json")
+        run("commit", "-m", f"Match update {datetime.now():%Y-%m-%d %H:%M}")
+        run("push")
+        log("Uploaded to GitHub.")
+    except Exception as e:
+        log(f"GitHub upload skipped: {getattr(e, 'stderr', '') or e}")
 
 if __name__ == "__main__":
     try:
