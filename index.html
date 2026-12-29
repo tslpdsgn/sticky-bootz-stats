@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<html lang="en"><head><meta charset="UTF-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>FC27 | Clubs Stats Hub</title>
 <style>
 :root{--bg:#090d10;--card:#141b20;--line:#29363b;--green:#83ed62;--green2:#3e8861;--red:#ff6b6b;--gold:#f5c84c;--text:#f4f7f5;--muted:#a0b0b2}
@@ -74,6 +74,51 @@ svg text{fill:#9eaaa5;font-size:11px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.form,.rivalForm{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.wrap{padding:0 14px}.hero{flex-wrap:wrap;padding:18px;gap:16px}.portrait{width:90px;height:110px;font-size:10px;padding:6px}.heroRight{margin:auto}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:6px}.stat strong{font-size:19px}}
+
+/* ---- Mobile polish ---- */
+html,body{overflow-x:hidden}
+.navScroll{scrollbar-width:none}.navScroll::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+ .wrap{padding:0 12px}
+ .nav{flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:10px 0 8px}
+ .brand{font-size:20px}.brand small{font-size:10px}
+ nav{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -12px;padding:0 12px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:0 0 auto;padding:8px 13px;font-size:14px;background:#141d21;border:1px solid #26343a}
+ .hero{margin-top:12px;padding:16px;gap:12px;border-radius:18px;flex-wrap:nowrap;align-items:center}
+ .portrait{display:none}
+ .hero h1{font-size:clamp(20px,6.4vw,28px);letter-spacing:-.5px;margin:4px 0;overflow-wrap:anywhere}
+ .eyebrow{font-size:10px;letter-spacing:2px}.sub{font-size:12px}
+ .badges{gap:5px;margin-top:10px}.badge{font-size:11px;padding:5px 8px}
+ .heroRight{margin:0 0 0 auto;flex-shrink:0}
+ .gauge{width:84px;height:84px}.gauge:before{inset:7px}.gauge b{font-size:17px}.gauge small{font-size:7px;letter-spacing:0}
+ .hero:after{display:none}
+ .span{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin-top:12px}
+ .span select{width:100%;font-size:16px}
+ #spanInfo{grid-column:1/-1;font-size:12px}
+ .grid{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .wide,.full{grid-column:auto}
+ .card{padding:15px;border-radius:15px}
+ .card h2{font-size:15px;margin-bottom:12px}
+ .stats{grid-template-columns:repeat(3,1fr);gap:6px}
+ .stat{padding:10px 4px}.stat strong{font-size:18px}.stat small{font-size:10px}
+ .big{font-size:42px}
+ .row{font-size:13px;padding:9px 0}
+ .form,.rivalForm{grid-template-columns:1fr 1fr;gap:8px}
+ .form>div,.rivalForm>div{grid-column:1/-1 !important}
+ .form button,.rivalForm button{width:100%}
+ input,select{font-size:16px !important}
+ #mate{width:100%}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions>*{text-align:center}
+ .actions #clearBtn{grid-column:1/-1}
+ .table{font-size:12px;min-width:560px}.table th,.table td{padding:8px 6px}
+ .h2h{gap:6px 8px;font-size:13px}.h2h .head{font-size:14px;overflow-wrap:anywhere}.h2h .lbl{font-size:10px}
+ .fut{transform:scale(.92);transform-origin:top center}
+ .empty{min-height:150px}
+ .foot{padding:20px 0 30px}
+ .section.active .card{animation-duration:.3s}
+}
+@media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.form,.rivalForm{grid-template-columns:1fr}.gauge{width:72px;height:72px}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
 <nav aria-label="Main navigation"><button class="active" data-tab="overview">Overview</button><button data-tab="log">Log Match</button><button data-tab="trends">Trends</button><button data-tab="compare">Compare</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
