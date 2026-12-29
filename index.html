@@ -15,7 +15,7 @@ nav button{background:none;color:var(--muted);border:0;padding:11px 15px;border-
 nav button:hover{color:#fff}nav button.active{color:var(--green);background:#1d3326;box-shadow:inset 0 0 0 1px #2f5a3c}
 .hero{margin-top:24px;border:1px solid #2f4a3c;border-radius:26px;background:linear-gradient(115deg,#1b3029,#10171a 60%,#17291f);display:flex;align-items:center;padding:30px;gap:32px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;inset-inline-end:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(#83ed6233,transparent 65%)}
-.portrait{width:160px;height:180px;border:1px dashed #66806c;border-radius:20px;display:grid;place-items:center;text-align:center;color:#9fbaa7;background:linear-gradient(150deg,#263a31,#0c1315);flex-shrink:0;font-size:12px;padding:16px;letter-spacing:1px}
+
 .eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
 .hero h1{font-size:clamp(28px,4.4vw,54px);letter-spacing:-2px;margin:8px 0;font-weight:900}
 .sub{color:var(--muted)}
@@ -73,7 +73,7 @@ svg text{fill:#9eaaa5;font-size:11px}
 .foot{padding:30px 0 40px;color:#81918e;font-size:12px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.form,.rivalForm{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.wrap{padding:0 14px}.hero{flex-wrap:wrap;padding:18px;gap:16px}.portrait{width:90px;height:110px;font-size:10px;padding:6px}.heroRight{margin:auto}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:6px}.stat strong{font-size:19px}}
+@media(max-width:680px){.wrap{padding:0 14px}.hero{flex-wrap:wrap;padding:18px;gap:16px}.heroRight{margin:auto}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:6px}.stat strong{font-size:19px}}
 
 /* ---- Mobile polish ---- */
 html,body{overflow-x:hidden}
@@ -86,7 +86,7 @@ html,body{overflow-x:hidden}
  nav::-webkit-scrollbar{display:none}
  nav button{flex:0 0 auto;padding:8px 13px;font-size:14px;background:#141d21;border:1px solid #26343a}
  .hero{margin-top:12px;padding:16px;gap:12px;border-radius:18px;flex-wrap:nowrap;align-items:center}
- .portrait{display:none}
+ 
  .hero h1{font-size:clamp(20px,6.4vw,28px);letter-spacing:-.5px;margin:4px 0;overflow-wrap:anywhere}
  .eyebrow{font-size:10px;letter-spacing:2px}.sub{font-size:12px}
  .badges{gap:5px;margin-top:10px}.badge{font-size:11px;padding:5px 8px}
@@ -119,16 +119,29 @@ html,body{overflow-x:hidden}
  .section.active .card{animation-duration:.3s}
 }
 @media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.form,.rivalForm{grid-template-columns:1fr}.gauge{width:72px;height:72px}}
+
+/* ---- Polish pass ---- */
+button,.primary,.ghost,nav button,.badge,label.ghost,select{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+button,.primary,.ghost,nav button{font-size:13px}
+.badge{font-size:12px}
+.badges{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.badges::-webkit-scrollbar{display:none}.badge{white-space:nowrap;flex:0 0 auto}
+.whoWrap{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+#who{font:inherit;font-weight:900;letter-spacing:inherit;text-transform:none;color:var(--text);background:transparent;border:0;border-bottom:2px dashed transparent;padding:0;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;max-width:calc(100vw - 150px);text-overflow:ellipsis;border-radius:0}
+#who:hover,#who:focus-visible{border-bottom-color:var(--green);outline:none}
+#who option{font-size:16px;font-weight:600;background:#11181d;color:#fff;text-transform:none;font-family:Inter,Segoe UI,Arial,sans-serif}
+.caret{color:var(--green);font-size:.55em;pointer-events:none;text-shadow:0 0 12px #83ed6288}
+#whoMeasure{position:absolute;visibility:hidden;white-space:pre;font:inherit;font-weight:900;letter-spacing:inherit;left:0;top:0}
+@media(max-width:760px){.badge{font-size:10px;padding:5px 7px}.badges{gap:5px}button,.primary,.ghost,nav button{font-size:12px}#who{max-width:calc(100vw - 150px)}}
+.whoWrap #who{font-size:inherit !important}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
 <nav aria-label="Main navigation"><button class="active" data-tab="overview">Overview</button><button data-tab="log">Log Match</button><button data-tab="trends">Trends</button><button data-tab="compare">Compare</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="portrait"><div><div style="font-size:40px">◉</div>CHARACTER<br>PORTRAIT<br><span style="color:#70ad80">COMING LATER</span></div></div>
-<div style="z-index:1"><div class="eyebrow">Xbox · FC 27 Pro Clubs</div><h1 id="heroName">that59FIFTYguy</h1><div class="sub">Player profile · stats from your screenshots + matches you log</div>
+<section class="hero"><div style="z-index:1"><div class="eyebrow">Xbox · FC 27 Pro Clubs</div><h1 class="whoWrap"><select id="who" aria-label="Choose player"><option>that59FIFTYguy</option></select><span class="caret" aria-hidden="true">▾</span><span id="whoMeasure" aria-hidden="true"></span></h1>
 <div class="badges"><span class="badge">🎮 Xbox</span><span class="badge">Club rating: 1,523</span><span class="badge">Best division: 2</span><span class="badge">⭐ Well Known</span></div></div>
 <div class="heroRight"><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN RATE</small></div></div></div></section>
 
-<div class="span"><span class="muted">Player</span><select id="who"><option>that59FIFTYguy</option></select><span class="muted">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
+<div class="span"><span class="muted">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
 <div class="grid">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
@@ -235,8 +248,10 @@ function barChart(){
   const matches=view();const W=640,H=200,P=30,n=matches.length,max=Math.max(2,...matches.map(m=>m.g+m.a)),bw=Math.min(36,(W-2*P)/n*.7);
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Goals and assists">${matches.map((m,i)=>{const cx=P+(i+.5)*(W-2*P)/n,hg=m.g/max*(H-2*P),ha=m.a/max*(H-2*P);return `<rect x="${cx-bw/2}" y="${H-P-hg}" width="${bw}" height="${hg}" fill="#83ed62" rx="3"><title>Goals ${m.g}</title></rect><rect x="${cx-bw/2}" y="${H-P-hg-ha}" width="${bw}" height="${ha}" fill="#3e8861" rx="3"><title>Assists ${m.a}</title></rect><text x="${cx-4}" y="${H-10}">${i+1}</text>`}).join('')}<line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#43504c"/><rect x="${W-150}" y="6" width="10" height="10" fill="#83ed62"/><text x="${W-135}" y="15">Goals</text><rect x="${W-85}" y="6" width="10" height="10" fill="#3e8861"/><text x="${W-70}" y="15">Assists</text></svg>`}
 const emptyLog='<div class="empty"><div style="font-size:40px">📈</div><strong>No matches logged yet</strong><div>Add games in <b>Log Match</b> and your real trends appear here.</div></div>';
+function fitWho(){const m=$('#whoMeasure'),w=$('#who');m.textContent=w.value;w.style.width=(m.offsetWidth+6)+'px'}
+window.addEventListener('resize',fitWho);
 function render(){
-  $('#heroName').textContent=who();
+  fitWho();
   const all=matches,matches_=view();$('#spanInfo').textContent=all.length?`${matches_.length} of ${all.length} matches in view`:'';{const matches=matches_;
   $('#logTag').textContent=matches.length+' LOGGED';
   const tot=matches.reduce((o,m)=>(o.g+=m.g,o.a+=m.a,o.r+=m.rating,o.w+=m.res==='W'?1:0,o),{g:0,a:0,r:0,w:0});
@@ -275,7 +290,7 @@ $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new For
   if(p&&p[1])rows.push(['PASS %',Me.pm/Me.pa*100,p[0]/p[1]*100,0,'%']);if(s&&s[1])rows.push(['SHOT CONVERSION',Me.sg/Me.sh*100,s[0]/s[1]*100,0,'%']);
   let mw=0,rw=0;const body=rows.map(([l,a,b,d,u=''])=>{const A=a>b,B=b>a;mw+=A;rw+=B;return `<div class="a ${A?'win':''}">${a.toFixed(d)}${u}</div><div class="lbl">${l}</div><div class="${B?'win':''}">${b.toFixed(d)}${u}</div>`}).join('');
   $('#h2h').innerHTML=`<div class="h2h"><div class="a head">${esc(who())}<div class="muted">${Me.m} matches · ${Me.src}</div></div><div class="lbl">VS</div><div class="head">${esc(R.tag)}<div class="muted">${R.m} matches · entered by you</div></div>${body}</div><div class="notice" style="text-align:center;font-size:15px">Categories won: <b style="color:var(--green)">${mw}</b> – <b>${rw}</b> · ${mw>rw?'🔥 '+esc(who())+' takes it':mw<rw?esc(R.tag)+' edges it':'Dead even'}${Math.min(Me.m,R.m)<10?' · small sample, take it with a grain of salt':''}</div>`});
-fillWho();render();animate();
+fillWho();render();animate();setTimeout(fitWho,50);
 function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
 if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · club data through ${last}`:''}).catch(()=>{})}
 })();
