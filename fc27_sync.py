@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""
+FC27 Clubs match saver for STICKY BOOTZ / that59FIFTYguy.
+Checks EA's Pro Clubs data for recent matches and adds any new ones to
+fc27_matches.csv (which your FC27 Clubs Stats Hub can import).
+Fan-made. Not affiliated with EA SPORTS. Uses EA's unofficial public data,
+which can change without notice. Please keep the schedule gentle (every few hours).
+"""
+import csv, json, os, sys, time, urllib.parse, urllib.request
+from datetime import datetime
+
+# ---- Settings ----------------------------------------------------------
+CLUB_NAME = "STICKY BOOTZ"
+GAMERTAG = "that59FIFTYguy"
+PLATFORM = "common-gen5"          # PS5 / Xbox Series X|S / PC
+MATCH_TYPES = ["leagueMatch", "playoffMatch"]   # add "friendlyMatch" to include friendlies
+HERE = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(HERE, "fc27_matches.csv")
+LOG_PATH = os.path.join(HERE, "fc27_sync_log.txt")
+# -------------------------------------------------------------------------
+
+BASE = "https://proclubs.ea.com/api/fc/"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.ea.com/",
+    "Origin": "https://www.ea.com",
+}
+COLS = ["id", "date", "type", "pos", "res", "rating", "g", "a", "sh", "sot", "pm", "pa",
+        "tackles", "mom", "score", "opponent"]
+
+def log(msg):
+    line = f"{datetime.now():%Y-%m-%d %H:%M} {msg}"
+    print(line)
+    with open(LOG_PATH, "a") as f:
+        f.write(line + "\n")
+
+def get(endpoint, **params):
+    url = BASE + endpoint + "?" + urllib.parse.urlencode({"platform": PLATFORM, **params})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20) as r:
+                return json.loads(r.read().decode("utf-8") or "null")
+        except Exception as e:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
+
+def num(v, default=0):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+def find_club_id():
+    results = get("allTimeLeaderboard/search", clubName=CLUB_NAME) or []
+    for c in results:
+        name = (c.get("clubName") or (c.get("clubInfo") or {}).get("name") or "").strip()
+        if name.lower() == CLUB_NAME.lower():
+            return str(c.get("clubId") or (c.get("clubInfo") or {}).get("clubId"))
+    names = [c.get("clubName") for c in results]
+    raise SystemExit(f"Couldn't find a club named exactly '{CLUB_NAME}'. Close matches: {names}")
+
+def load_existing():
+    if not os.path.exists(CSV_PATH):
+        return {}
+    with open(CSV_PATH, newline="") as f:
+        return {row["id"]: row for row in csv.DictReader(f)}
+
+def main():
+    club_id = find_club_id()
+    rows = load_existing()
+    added = 0
+    for mtype in MATCH_TYPES:
+        matches = get("clubs/matches", clubIds=club_id, matchType=mtype, maxResultCount=10) or []
+        for m in matches:
+            mid = str(m.get("matchId"))
+            if not mid or mid in rows:
+                continue
+            players = (m.get("players") or {}).get(club_id) or {}
+            me = next((p for p in players.values()
+                       if (p.get("playername") or "").lower() == GAMERTAG.lower()), None)
+            if not me:
+                continue  # you didn't play this one
+            clubs = m.get("clubs") or {}
+            ours = clubs.get(club_id) or {}
+            opp_id = next((k for k in clubs if k != club_id), None)
+            opp = clubs.get(opp_id) or {}
+            gf, ga = int(num(ours.get("goals"))), int(num(ours.get("goalsAgainst", opp.get("goals"))))
+            res = "W" if gf > ga else "L" if gf < ga else "D"
+            shots = int(num(me.get("shots")))
+            goals = int(num(me.get("goals")))
+            rows[mid] = {
+                "id": mid,
+                "date": datetime.fromtimestamp(num(m.get("timestamp"))).strftime("%Y-%m-%d %H:%M"),
+                "type": mtype.replace("Match", ""),
+                "pos": (me.get("pos") or "").upper(),
+                "res": res,
+                "rating": round(num(me.get("rating")), 2),
+                "g": goals,
+                "a": int(num(me.get("assists"))),
+                "sh": shots,
+                "sot": "",  # EA doesn't clearly report shots on target; left blank
+                "pm": int(num(me.get("passesmade"))),
+                "pa": int(num(me.get("passattempts"))),
+                "tackles": int(num(me.get("tacklesmade"))),
+                "mom": int(num(me.get("mom"))),
+                "score": f"{gf}-{ga}",
+                "opponent": ((opp.get("details") or {}).get("name") or "").replace(",", " "),
+            }
+            added += 1
+    ordered = sorted(rows.values(), key=lambda r: r["date"])
+    tmp = CSV_PATH + ".tmp"
+    with open(tmp, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(ordered)
+    os.replace(tmp, CSV_PATH)
+    log(f"OK: {added} new match(es) saved, {len(ordered)} total.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit as e:
+        log(f"STOPPED: {e}")
+    except Exception as e:
+        log(f"FAILED: {type(e).__name__}: {e} (EA may be blocking or down; it will retry next run)")
