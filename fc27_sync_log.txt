@@ -1,5 +1,0 @@
-2026-12-29 02:04 FAILED: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:1007)> (EA may be blocking or down; it will retry next run)
-2026-12-29 02:05 FAILED: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:1007)> (EA may be blocking or down; it will retry next run)
-2026-12-29 02:16 FAILED: HTTPError: HTTP Error 403: Forbidden (EA may be blocking or down; it will retry next run)
-2026-12-29 02:26 OK: 19 new match(es) saved, 19 total.
-2026-12-29 02:31 OK: 0 new match(es) saved, 19 total.
