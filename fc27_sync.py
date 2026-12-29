@@ -6,28 +6,45 @@ fc27_matches.csv (which your FC27 Clubs Stats Hub can import).
 Fan-made. Not affiliated with EA SPORTS. Uses EA's unofficial public data,
 which can change without notice. Please keep the schedule gentle (every few hours).
 """
-import csv, json, os, sys, time, urllib.parse, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 
 # ---- Settings ----------------------------------------------------------
 CLUB_NAME = "STICKY BOOTZ"
 GAMERTAG = "that59FIFTYguy"
+ALL_CLUBMATES = True   # False = only save GAMERTAG's matches
 PLATFORM = "common-gen5"          # PS5 / Xbox Series X|S / PC
 MATCH_TYPES = ["leagueMatch", "playoffMatch"]   # add "friendlyMatch" to include friendlies
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "fc27_matches.csv")
 LOG_PATH = os.path.join(HERE, "fc27_sync_log.txt")
+AUTO_PUSH = False  # True = upload new matches to GitHub automatically (see README)
 # -------------------------------------------------------------------------
 
 BASE = "https://proclubs.ea.com/api/fc/"
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://www.ea.com/",
     "Origin": "https://www.ea.com",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
+    "sec-ch-ua": '"Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"macOS"',
+    "Connection": "keep-alive",
 }
-COLS = ["id", "date", "type", "pos", "res", "rating", "g", "a", "sh", "sot", "pm", "pa",
+# If the community-maintained fc-clubs-api package is installed, use its
+# up-to-date browser headers instead (pip3 install fc-clubs-api).
+try:
+    from fc_clubs_api import HEADERS as _COMMUNITY_HEADERS
+    HEADERS = dict(_COMMUNITY_HEADERS)
+except Exception:
+    pass
+
+COLS = ["id", "player", "date", "type", "pos", "res", "rating", "g", "a", "sh", "sot", "pm", "pa",
         "tackles", "mom", "score", "opponent"]
 
 def log(msg):
@@ -42,7 +59,12 @@ def get(endpoint, **params):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20) as r:
                 return json.loads(r.read().decode("utf-8") or "null")
-        except Exception as e:
+        except urllib.error.HTTPError as e:
+            if e.code == 403 and attempt == 2:
+                raise SystemExit("EA answered 403 (blocked). Try: pip3 install fc-clubs-api  then run again.")
+            if attempt == 2:
+                raise
+        except Exception:
             if attempt == 2:
                 raise
             time.sleep(5 * (attempt + 1))
@@ -66,7 +88,13 @@ def load_existing():
     if not os.path.exists(CSV_PATH):
         return {}
     with open(CSV_PATH, newline="") as f:
-        return {row["id"]: row for row in csv.DictReader(f)}
+        rows = {}
+        for row in csv.DictReader(f):
+            if not row.get("player"):           # file from the older version
+                row["player"] = GAMERTAG
+                row["id"] = f'{row["id"]}-{GAMERTAG.lower()}'
+            rows[row["id"]] = row
+        return rows
 
 def main():
     club_id = find_club_id()
@@ -76,40 +104,44 @@ def main():
         matches = get("clubs/matches", clubIds=club_id, matchType=mtype, maxResultCount=10) or []
         for m in matches:
             mid = str(m.get("matchId"))
-            if not mid or mid in rows:
+            if not mid:
                 continue
             players = (m.get("players") or {}).get(club_id) or {}
-            me = next((p for p in players.values()
-                       if (p.get("playername") or "").lower() == GAMERTAG.lower()), None)
-            if not me:
-                continue  # you didn't play this one
-            clubs = m.get("clubs") or {}
-            ours = clubs.get(club_id) or {}
-            opp_id = next((k for k in clubs if k != club_id), None)
-            opp = clubs.get(opp_id) or {}
-            gf, ga = int(num(ours.get("goals"))), int(num(ours.get("goalsAgainst", opp.get("goals"))))
-            res = "W" if gf > ga else "L" if gf < ga else "D"
-            shots = int(num(me.get("shots")))
-            goals = int(num(me.get("goals")))
-            rows[mid] = {
-                "id": mid,
-                "date": datetime.fromtimestamp(num(m.get("timestamp"))).strftime("%Y-%m-%d %H:%M"),
-                "type": mtype.replace("Match", ""),
-                "pos": (me.get("pos") or "").upper(),
-                "res": res,
-                "rating": round(num(me.get("rating")), 2),
-                "g": goals,
-                "a": int(num(me.get("assists"))),
-                "sh": shots,
-                "sot": "",  # EA doesn't clearly report shots on target; left blank
-                "pm": int(num(me.get("passesmade"))),
-                "pa": int(num(me.get("passattempts"))),
-                "tackles": int(num(me.get("tacklesmade"))),
-                "mom": int(num(me.get("mom"))),
-                "score": f"{gf}-{ga}",
-                "opponent": ((opp.get("details") or {}).get("name") or "").replace(",", " "),
-            }
-            added += 1
+            for me in players.values():
+              name = (me.get("playername") or "").strip()
+              if not name or (not ALL_CLUBMATES and name.lower() != GAMERTAG.lower()):
+                  continue
+              rid = f"{mid}-{name.lower()}"
+              if rid in rows:
+                  continue
+              clubs = m.get("clubs") or {}
+              ours = clubs.get(club_id) or {}
+              opp_id = next((k for k in clubs if k != club_id), None)
+              opp = clubs.get(opp_id) or {}
+              gf, ga = int(num(ours.get("goals"))), int(num(ours.get("goalsAgainst", opp.get("goals"))))
+              res = "W" if gf > ga else "L" if gf < ga else "D"
+              shots = int(num(me.get("shots")))
+              goals = int(num(me.get("goals")))
+              rows[rid] = {
+                  "id": rid,
+                  "player": name,
+                  "date": datetime.fromtimestamp(num(m.get("timestamp"))).strftime("%Y-%m-%d %H:%M"),
+                  "type": mtype.replace("Match", ""),
+                  "pos": (me.get("pos") or "").upper(),
+                  "res": res,
+                  "rating": round(num(me.get("rating")), 2),
+                  "g": goals,
+                  "a": int(num(me.get("assists"))),
+                  "sh": shots,
+                  "sot": "",  # EA doesn't clearly report shots on target; left blank
+                  "pm": int(num(me.get("passesmade"))),
+                  "pa": int(num(me.get("passattempts"))),
+                  "tackles": int(num(me.get("tacklesmade"))),
+                  "mom": int(num(me.get("mom"))),
+                  "score": f"{gf}-{ga}",
+                  "opponent": ((opp.get("details") or {}).get("name") or "").replace(",", " "),
+              }
+              added += 1
     ordered = sorted(rows.values(), key=lambda r: r["date"])
     tmp = CSV_PATH + ".tmp"
     with open(tmp, "w", newline="") as f:
@@ -117,7 +149,20 @@ def main():
         w.writeheader()
         w.writerows(ordered)
     os.replace(tmp, CSV_PATH)
-    log(f"OK: {added} new match(es) saved, {len(ordered)} total.")
+    log(f"OK: {added} new player-match line(s) saved, {len(ordered)} total.")
+    if AUTO_PUSH and added:
+        push()
+
+def push():
+    import subprocess
+    try:
+        run = lambda *a: subprocess.run(["git", "-C", HERE, *a], check=True, capture_output=True, text=True, timeout=60)
+        run("add", "fc27_matches.csv")
+        run("commit", "-m", f"Match update {datetime.now():%Y-%m-%d %H:%M}")
+        run("push")
+        log("Uploaded to GitHub.")
+    except Exception as e:
+        log(f"GitHub upload skipped: {getattr(e, 'stderr', '') or e}")
 
 if __name__ == "__main__":
     try:

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>FC27 | Clubs Stats Hub</title>
+<style>
+:root{--bg:#090d10;--card:#141b20;--line:#29363b;--green:#83ed62;--green2:#3e8861;--red:#ff6b6b;--gold:#f5c84c;--text:#f4f7f5;--muted:#a0b0b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d3a2f 0%,transparent 55%),radial-gradient(ellipse at 0% 100%,#10241c 0%,transparent 45%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1360px;margin:auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line);background:#0b1014e6;backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;gap:24px;min-height:70px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:24px;letter-spacing:-1px}.brand span{color:var(--green);text-shadow:0 0 18px #83ed6299}.brand small{font-size:12px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-inline-start:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;color:var(--muted);border:0;padding:11px 15px;border-radius:10px;font-weight:600;transition:.2s}
+nav button:hover{color:#fff}nav button.active{color:var(--green);background:#1d3326;box-shadow:inset 0 0 0 1px #2f5a3c}
+.hero{margin-top:24px;border:1px solid #2f4a3c;border-radius:26px;background:linear-gradient(115deg,#1b3029,#10171a 60%,#17291f);display:flex;align-items:center;padding:30px;gap:32px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(#83ed6233,transparent 65%)}
+.portrait{width:160px;height:180px;border:1px dashed #66806c;border-radius:20px;display:grid;place-items:center;text-align:center;color:#9fbaa7;background:linear-gradient(150deg,#263a31,#0c1315);flex-shrink:0;font-size:12px;padding:16px;letter-spacing:1px}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
+.hero h1{font-size:clamp(28px,4.4vw,54px);letter-spacing:-2px;margin:8px 0;font-weight:900}
+.sub{color:var(--muted)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{padding:8px 12px;background:#1a2926;border:1px solid #3a5548;border-radius:10px;font-size:13px}
+.heroRight{margin-inline-start:auto;z-index:1}
+.gauge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#24302f 0);box-shadow:0 0 30px #83ed6222;position:relative}
+.gauge:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#10171a}
+.gauge div{position:relative;text-align:center}.gauge b{font-size:30px;display:block}.gauge small{color:var(--muted);font-size:11px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.section{display:none}.section.active{display:contents}
+.section.active .card{animation:up .45s ease both}
+.section.active .card:nth-child(2){animation-delay:.05s}.section.active .card:nth-child(3){animation-delay:.1s}.section.active .card:nth-child(4){animation-delay:.15s}.section.active .card:nth-child(5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(155deg,#192228,#11181d);border:1px solid #2b383e;border-radius:18px;padding:22px;min-width:0;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:#3f6a4c;box-shadow:0 0 0 1px #83ed6222,0 10px 40px #0007}
+.card h2{font-size:16px;margin:0 0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wide{grid-column:span 2}.full{grid-column:1/-1}
+.tag{font-size:10px;color:#a7b7b2;border:1px solid #3c4e49;padding:3px 7px;border-radius:6px;font-weight:600;letter-spacing:1px}
+.tag.g{color:var(--green);border-color:#3f6a4c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:1px solid #344047;background:#0e1519;border-radius:12px;padding:14px 8px;text-align:center}
+.stat strong{display:block;font-size:24px}.stat small{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #222d31;font-size:14px}.row span{color:var(--muted)}
+.meter{height:8px;background:#24302f;border-radius:6px;overflow:hidden;margin:4px 0 6px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));width:0;transition:width 1.2s ease}
+.big{font-size:56px;font-weight:900;color:var(--green);letter-spacing:-2px;text-shadow:0 0 24px #83ed6255}
+.muted{color:var(--muted);font-size:14px}
+.notice{margin-top:14px;font-size:12px;color:#c9d5cf;background:#1a2622;border-inline-start:3px solid var(--green);padding:9px 11px;border-radius:6px}
+.primary,.ghost{border-radius:11px;font-weight:800;padding:11px 17px;border:0}
+.primary{background:var(--green);color:#0b170b}.primary:hover{filter:brightness(1.1)}
+.ghost{background:#1a2622;color:var(--text);border:1px solid #3a5548}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.form input,.form select,.rivalForm input{padding:10px;border-radius:10px;background:#0d1418;border:1px solid #3c5046;color:#fff;width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.empty{min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;color:var(--muted)}.empty strong{color:#fff;font-size:18px}
+svg text{fill:#9eaaa5;font-size:11px}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:start;padding:10px;border-bottom:1px solid #2c383c}.table th{color:var(--muted);font-size:11px;letter-spacing:1px}
+.tableWrap{overflow:auto}
+.res{display:inline-block;width:24px;text-align:center;border-radius:6px;font-weight:800;font-size:12px;padding:2px 0}.W{background:#264d2c;color:var(--green)}.D{background:#3d3a22;color:var(--gold)}.L{background:#4a2224;color:var(--red)}
+.link{color:var(--green);text-decoration:none}
+.h2h{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 14px;align-items:center;font-size:14px}
+.h2h .lbl{text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}
+.h2h .a{text-align:end}.h2h .win{color:var(--green);font-weight:800;text-shadow:0 0 12px #83ed6277}
+.h2h .head{font-weight:900;font-size:16px}
+.rivalForm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rivalForm label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+/* FUT card */
+.futWrap{display:flex;justify-content:center;padding:10px 0}
+.fut{width:250px;height:350px;border-radius:22px 22px 60px 60px;background:linear-gradient(160deg,#c9ff9a,#83ed62 30%,#2a6b3d 75%,#123222);color:#0b170b;position:relative;padding:22px;box-shadow:0 0 50px #83ed6244;clip-path:polygon(50% 0,100% 6%,100% 86%,50% 100%,0 86%,0 6%)}
+.fut .ovr{font-size:54px;font-weight:900;line-height:1}.fut .pos{font-weight:800;font-size:16px}
+.fut .face{position:absolute;inset-inline-end:24px;top:34px;width:110px;height:120px;border-radius:14px;background:#0b170b22;display:grid;place-items:center;font-size:44px}
+.fut .nm{position:absolute;top:172px;inset-inline:0;text-align:center;font-weight:900;font-size:17px;letter-spacing:.5px;border-bottom:1px solid #0b170b44;padding-bottom:8px;margin:0 22px}
+.fut .fs{position:absolute;top:212px;inset-inline:30px;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15px}.fut .fs b{font-weight:900;margin-inline-end:6px}
+.span{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.span select{padding:8px 10px;border-radius:9px;background:#0d1418;color:#fff;border:1px solid #3c5046}
+.foot{padding:30px 0 40px;color:#81918e;font-size:12px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.form,.rivalForm{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.wrap{padding:0 14px}.hero{flex-wrap:wrap;padding:18px;gap:16px}.portrait{width:90px;height:110px;font-size:10px;padding:6px}.heroRight{margin:auto}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:6px}.stat strong{font-size:19px}}
+</style></head><body>
+<header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
+<nav aria-label="Main navigation"><button class="active" data-tab="overview">Overview</button><button data-tab="log">Log Match</button><button data-tab="trends">Trends</button><button data-tab="compare">Compare</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="portrait"><div><div style="font-size:40px">◉</div>CHARACTER<br>PORTRAIT<br><span style="color:#70ad80">COMING LATER</span></div></div>
+<div style="z-index:1"><div class="eyebrow">Xbox · FC 27 Pro Clubs</div><h1 id="heroName">that59FIFTYguy</h1><div class="sub">Player profile · stats from your screenshots + matches you log</div>
+<div class="badges"><span class="badge">🎮 Xbox</span><span class="badge">Club rating: 1,523</span><span class="badge">Best division: 2</span><span class="badge">⭐ Well Known</span></div></div>
+<div class="heroRight"><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN RATE</small></div></div></div></section>
+
+<div class="span"><span class="muted">Player</span><select id="who"><option>that59FIFTYguy</option></select><span class="muted">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
+<div class="grid">
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+<article class="card"><h2>Club Career Summary <span class="tag g">VERIFIED SCREENSHOT</span></h2>
+<div class="stats"><div class="stat"><strong data-count="447">0</strong><small>Matches</small></div><div class="stat"><strong data-count="1201">0</strong><small>Goals scored</small></div><div class="stat"><strong data-count="1246">0</strong><small>Conceded</small></div><div class="stat"><strong data-count="193" style="color:var(--green)">0</strong><small>Wins</small></div><div class="stat"><strong data-count="50" style="color:var(--gold)">0</strong><small>Draws</small></div><div class="stat"><strong data-count="204" style="color:var(--red)">0</strong><small>Losses</small></div></div>
+<div class="row"><span>Win rate</span><b>43.2%</b></div><div class="meter"><i data-w="43.2"></i></div>
+<div class="row"><span>Goal difference</span><b style="color:var(--red)">-45</b></div><div class="row"><span>Goals / match</span><b>2.69</b></div><div class="row"><span>Conceded / match</span><b>2.79</b></div>
+<div class="notice">These are your CLUB totals, not individual player career totals.</div></article>
+<article class="card"><h2>Recent Player Form <span class="tag g">SCREENSHOT</span></h2><div class="big">7.69</div><div class="muted">Average rating · last 10 matches</div>
+<div class="row"><span>Goals</span><b>3</b></div><div class="row"><span>Assists</span><b>6</b></div><div class="row"><span>Goal contributions</span><b>9</b></div><div class="row"><span>Wins</span><b>4 / 10</b></div>
+<div class="row"><span>Pass completion</span><b>170 / 265 · 64%</b></div><div class="meter"><i data-w="64"></i></div>
+<div class="row"><span>Shots converted</span><b>3 / 13 · 23%</b></div><div class="meter"><i data-w="23"></i></div></article>
+<article class="card"><h2>Your Logged Matches <span class="tag" id="logTag">0 LOGGED</span></h2><div id="miniSummary"></div></article>
+<article class="card wide"><h2>Performance Snapshot <span class="tag">PER MATCH · LAST 10</span></h2>
+<div class="stats"><div class="stat"><strong>0.30</strong><small>Goals</small></div><div class="stat"><strong>0.60</strong><small>Assists</small></div><div class="stat"><strong style="color:var(--green)">0.90</strong><small>G+A</small></div></div>
+<p class="muted">Assist-heavy profile: you set up twice as many goals as you score in this sample.</p></article>
+<article class="card"><h2>Data Connections</h2><div class="row"><span>Club snapshot</span><b style="color:var(--green)">Loaded</b></div><div class="row"><span>Recent player snapshot</span><b style="color:var(--green)">Loaded</b></div><div class="row"><span>Manual match log</span><b style="color:var(--green)">Active</b></div><div class="row"><span>Live EA integration</span><b>Not connected</b></div><div class="row"><span>Global rankings</span><b>Not connected</b></div></article>
+</div>
+
+<!-- LOG -->
+<div class="section" id="log">
+<article class="card full"><h2>Log a Match <span class="tag g">YOUR DATA</span></h2>
+<form id="matchForm" class="form">
+<label>Date<input type="date" name="date" required></label>
+<label>Position<select name="pos"><option>ST</option><option>CF</option><option>LW</option><option>RW</option><option>CAM</option><option>CM</option><option>CDM</option><option>LB</option><option>RB</option><option>CB</option><option>GK</option></select></label>
+<label>Result<select name="res"><option value="W">Win</option><option value="D">Draw</option><option value="L">Loss</option></select></label>
+<label>Match rating<input type="number" name="rating" step="0.1" min="0" max="10" required placeholder="e.g. 7.8"></label>
+<label>Goals<input type="number" name="g" min="0" value="0"></label>
+<label>Assists<input type="number" name="a" min="0" value="0"></label>
+<label>Shots<input type="number" name="sh" min="0" value="0"></label>
+<label>Shots on target<input type="number" name="sot" min="0" value="0"></label>
+<label>Passes made<input type="number" name="pm" min="0" value="0"></label>
+<label>Passes attempted<input type="number" name="pa" min="0" value="0"></label>
+<div style="grid-column:span 2;display:flex;align-items:end;gap:10px"><button class="primary" type="submit">+ Add match</button><span class="muted" id="formMsg" aria-live="polite"></span></div>
+</form>
+<div class="actions"><button class="ghost" id="exportBtn" type="button">⬇ Export CSV</button><label class="ghost" style="cursor:pointer">⬆ Import CSV<input type="file" id="importFile" accept=".csv" hidden></label><button class="ghost" id="clearBtn" type="button">Clear all</button></div>
+<div class="notice">On the shared club site, everyone's saved matches load automatically. Matches you add by hand here stay only while the page is open — use <b>Export CSV</b> to keep them.</div></article>
+<article class="card full"><h2>Match Log</h2><div class="tableWrap" id="logTable"></div></article>
+</div>
+
+<!-- TRENDS -->
+<div class="section" id="trends">
+<article class="card wide"><h2>Match Rating Trend <span class="tag g">FROM YOUR LOG</span></h2><div id="ratingChart"></div></article>
+<article class="card"><h2>Rolling Form</h2><div id="rolling"></div></article>
+<article class="card wide"><h2>Goals + Assists per Match</h2><div id="gaChart"></div></article>
+<article class="card"><h2>Best Match</h2><div id="best"></div></article>
+</div>
+
+<!-- COMPARE -->
+<div class="section" id="compare">
+<article class="card full"><h2>Head-to-Head <span class="tag">ENTER RIVAL STATS</span></h2>
+<p class="muted" style="margin-top:0">Type in a rival's numbers from their screenshot. Everything is per match so different sample sizes compare fairly. Your side uses your last-10 snapshot (or your log, if you've added 5+ matches).</p>
+<select id="mate" style="margin-bottom:12px;padding:9px;border-radius:9px;background:#0d1418;color:#fff;border:1px solid #3c5046"><option value="">Fill from a clubmate…</option></select>
+<form id="rivalForm" class="rivalForm">
+<label>Gamertag<input name="tag" required placeholder="Rival gamertag"></label>
+<label>Matches<input type="number" name="m" min="1" required></label>
+<label>Avg rating<input type="number" name="r" step="0.01" min="0" max="10" required></label>
+<label>Wins<input type="number" name="w" min="0" required></label>
+<label>Goals<input type="number" name="g" min="0" required></label>
+<label>Assists<input type="number" name="a" min="0" required></label>
+<label>Passes made / attempted<input name="p" placeholder="e.g. 150/220"></label>
+<label>Shots scored / taken<input name="s" placeholder="e.g. 4/12"></label>
+<div><button class="primary" type="submit">Compare</button></div></form></article>
+<article class="card full"><div id="h2h"><div class="empty"><div style="font-size:40px">⚔️</div><strong>No rival yet</strong><div>Enter their stats above. Nothing is made up — you supply both sides.</div></div></div></article>
+</div>
+
+<!-- CARD -->
+<div class="section" id="card">
+<article class="card"><h2>Your Player Card <span class="tag g">SCREENSHOT ME</span></h2><div class="futWrap"><div class="fut" id="fut"></div></div></article>
+<article class="card wide"><h2>How the card works</h2><p class="muted">The big number is your average match rating × 10 (7.69 → 77). Stats come from your last-10 snapshot, and switch to your logged matches once you've added 5 or more.</p>
+<label class="muted">Card position <select id="cardPos" style="margin-inline-start:8px;padding:8px;border-radius:8px;background:#0d1418;color:#fff;border:1px solid #3c5046"><option>CAM</option><option>ST</option><option>CF</option><option>LW</option><option>RW</option><option>CM</option><option>CDM</option><option>CB</option><option>GK</option></select></label></article>
+</div>
+
+<!-- RANKINGS -->
+<div class="section" id="rankings">
+<article class="card wide"><h2>Worldwide Player Rankings <span class="tag">DATA NEEDED</span></h2><div class="empty"><div style="font-size:42px">🌐</div><strong>Global leaderboard not connected</strong><div>Planned: filter by position, minimum matches, goals, assists and average rating. No invented percentiles.</div></div></article>
+<article class="card"><h2>Methodology</h2><p class="muted">Normalize by matches played, compare similar roles, and show sample size and source date next to every percentile.</p><a class="link" href="https://fcclub.gg/en/players" target="_blank" rel="noopener">Explore FCClub player rankings ↗</a></article>
+</div>
+</div>
+<footer class="foot">FC27 Clubs Stats Hub · Fan-made · Not affiliated with EA SPORTS. Verified values come from your screenshots; everything else comes from matches you log.</footer>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SNAP={m:10,r:7.69,w:4,g:3,a:6,pm:170,pa:265,sg:3,sh:13};
+const ME='that59FIFTYguy';let matches=[];const who=()=>$('#who').value;
+function view(){const v=$('#span').value,w=who().toLowerCase(),pm=matches.filter(m=>(m.player||ME).toLowerCase()===w);if(v==='all')return pm;const now=new Date();let from;if(v==='month')from=new Date(now.getFullYear(),now.getMonth(),1);else if(v==='season')from=new Date(now.getMonth()>=8?now.getFullYear():now.getFullYear()-1,8,1);else from=new Date(now-v*864e5);return pm.filter(m=>new Date(m.date.replace(' ','T'))>=from)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function animate(){
+  $$('[data-count]').forEach(el=>{const t=+el.dataset.count,st=performance.now();const f=n=>{const p=Math.min((n-st)/1100,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  setTimeout(()=>$$('.meter i').forEach(i=>i.style.width=i.dataset.w+'%'),80);
+  const g=$('#gauge'),st=performance.now();const f=n=>{const p=Math.min((n-st)/1300,1),v=43.2*(1-Math.pow(1-p,3));g.style.setProperty('--p',v);$('#gaugeVal').textContent=v.toFixed(1)+'%';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+function activate(id){$$('.section').forEach(x=>x.classList.toggle('active',x.id===id));$$('nav [data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.tab)));
+function mine(){const matches=view();if(matches.length>=5||(who()!==ME&&matches.length)){const s=matches.reduce((o,m)=>(o.r+=m.rating,o.w+=m.res==='W'?1:0,o.g+=m.g,o.a+=m.a,o.pm+=m.pm,o.pa+=m.pa,o.sg+=m.g,o.sh+=m.sh,o),{m:matches.length,r:0,w:0,g:0,a:0,pm:0,pa:0,sg:0,sh:0});s.r/=s.m;s.src='your log';return s}return who()===ME?{...SNAP,src:'last-10 snapshot'}:{m:0,r:0,w:0,g:0,a:0,pm:0,pa:0,sg:0,sh:0,src:'no matches yet'}}
+function lineChart(vals,labels,max,color){
+  const W=640,H=200,P=30,n=vals.length;const x=i=>P+(n===1?(W-2*P)/2:i*(W-2*P)/(n-1)),y=v=>H-P-(v/max)*(H-2*P);
+  let grid='';for(let k=0;k<=4;k++){const v=max*k/4;grid+=`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="#25322f"/><text x="4" y="${y(v)+4}">${v.toFixed(max>20?0:1)}</text>`}
+  const pts=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  const area=`${x(0)},${H-P} ${pts} ${x(n-1)},${H-P}`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Rating trend"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${grid}<polygon points="${area}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#0b1014" stroke="${color}" stroke-width="2"><title>${labels[i]}: ${v}</title></circle>`).join('')}${labels.map((l,i)=>n<=15||i%Math.ceil(n/15)===0?`<text x="${x(i)-4}" y="${H-10}">${i+1}</text>`:'').join('')}</svg>`}
+function barChart(){
+  const matches=view();const W=640,H=200,P=30,n=matches.length,max=Math.max(2,...matches.map(m=>m.g+m.a)),bw=Math.min(36,(W-2*P)/n*.7);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Goals and assists">${matches.map((m,i)=>{const cx=P+(i+.5)*(W-2*P)/n,hg=m.g/max*(H-2*P),ha=m.a/max*(H-2*P);return `<rect x="${cx-bw/2}" y="${H-P-hg}" width="${bw}" height="${hg}" fill="#83ed62" rx="3"><title>Goals ${m.g}</title></rect><rect x="${cx-bw/2}" y="${H-P-hg-ha}" width="${bw}" height="${ha}" fill="#3e8861" rx="3"><title>Assists ${m.a}</title></rect><text x="${cx-4}" y="${H-10}">${i+1}</text>`}).join('')}<line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#43504c"/><rect x="${W-150}" y="6" width="10" height="10" fill="#83ed62"/><text x="${W-135}" y="15">Goals</text><rect x="${W-85}" y="6" width="10" height="10" fill="#3e8861"/><text x="${W-70}" y="15">Assists</text></svg>`}
+const emptyLog='<div class="empty"><div style="font-size:40px">📈</div><strong>No matches logged yet</strong><div>Add games in <b>Log Match</b> and your real trends appear here.</div></div>';
+function render(){
+  $('#heroName').textContent=who();
+  const all=matches,matches_=view();$('#spanInfo').textContent=all.length?`${matches_.length} of ${all.length} matches in view`:'';{const matches=matches_;
+  $('#logTag').textContent=matches.length+' LOGGED';
+  const tot=matches.reduce((o,m)=>(o.g+=m.g,o.a+=m.a,o.r+=m.rating,o.w+=m.res==='W'?1:0,o),{g:0,a:0,r:0,w:0});
+  $('#miniSummary').innerHTML=matches.length?`<div class="big">${(tot.r/matches.length).toFixed(2)}</div><div class="muted">Average rating · ${matches.length} logged</div><div class="row"><span>Goals</span><b>${tot.g}</b></div><div class="row"><span>Assists</span><b>${tot.a}</b></div><div class="row"><span>Win rate</span><b>${(tot.w/matches.length*100).toFixed(1)}%</b></div>`:`<div class="empty" style="min-height:220px"><div style="font-size:38px">📝</div><strong>Start tracking</strong><div>Log your games to unlock real trends.</div><button class="primary" type="button" id="goLog">Log a match</button></div>`;
+  const gl=$('#goLog');if(gl)gl.addEventListener('click',()=>activate('log'));
+  $('#logTable').innerHTML=matches.length?`<table class="table"><thead><tr><th>#</th><th>DATE</th><th>POS</th><th>RES</th><th>SCORE</th><th>RATING</th><th>G</th><th>A</th><th>SHOTS (ON)</th><th>PASSES</th><th></th></tr></thead><tbody>${matches.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.date)}</td><td>${esc(m.pos)}</td><td><span class="res ${m.res}">${m.res}</span></td><td>${esc(m.score||'')}${m.opponent?' vs '+esc(m.opponent):''}</td><td><b>${m.rating.toFixed(1)}</b></td><td>${m.g}</td><td>${m.a}</td><td>${m.sh}${m.sot===''?'':` (${m.sot})`}</td><td>${m.pm}/${m.pa}${m.pa?` · ${Math.round(m.pm/m.pa*100)}%`:''}</td><td><button class="ghost" style="padding:4px 9px" data-del="${esc(m.id)}" type="button">✕</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nothing logged yet.</p>';
+  $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{matches=matches.filter(x=>x.id!==b.dataset.del);render()}));
+  if(!matches.length){['#ratingChart','#gaChart'].forEach(s=>$(s).innerHTML=emptyLog);$('#rolling').innerHTML='<p class="muted">Log at least 3 matches.</p>';$('#best').innerHTML='<p class="muted">Your top performance will show here.</p>'}
+  else{
+    $('#ratingChart').innerHTML=lineChart(matches.map(m=>m.rating),matches.map(m=>m.date),10,'#83ed62');
+    $('#gaChart').innerHTML=barChart();
+    const last=k=>matches.slice(-k),avg=(a,f)=>a.reduce((s,m)=>s+f(m),0)/a.length;
+    const l5=last(5),all=matches;
+    $('#rolling').innerHTML=`<div class="row"><span>Avg rating · last 5</span><b>${avg(l5,m=>m.rating).toFixed(2)}</b></div><div class="row"><span>Avg rating · all</span><b>${avg(all,m=>m.rating).toFixed(2)}</b></div><div class="row"><span>G+A / match · last 5</span><b>${avg(l5,m=>m.g+m.a).toFixed(2)}</b></div><div class="row"><span>Win rate · last 5</span><b>${(avg(l5,m=>m.res==='W'?1:0)*100).toFixed(0)}%</b></div><div class="row"><span>Form</span><b>${l5.map(m=>`<span class="res ${m.res}">${m.res}</span>`).join(' ')}</b></div><div class="row"><span>vs snapshot rating (7.69)</span><b style="color:${avg(all,m=>m.rating)>=7.69?'var(--green)':'var(--red)'}">${(avg(all,m=>m.rating)-7.69>=0?'+':'')+(avg(all,m=>m.rating)-7.69).toFixed(2)}</b></div>`;
+    const b=[...matches].sort((x,y)=>y.rating-x.rating||(y.g+y.a)-(x.g+x.a))[0];
+    $('#best').innerHTML=`<div class="big">${b.rating.toFixed(1)}</div><div class="muted">${esc(b.date)} · ${esc(b.pos)} · <span class="res ${b.res}">${b.res}</span></div><div class="row"><span>Goals</span><b>${b.g}</b></div><div class="row"><span>Assists</span><b>${b.a}</b></div><div class="row"><span>Shots</span><b>${b.sh}</b></div>`;
+  }
+  }renderCard();
+}
+function renderCard(){const s=mine(),ovr=Math.round(s.r*10),d=(x,y)=>y?x/y:0;$('#fut').innerHTML=`<div class="ovr">${ovr}</div><div class="pos">${esc($('#cardPos').value)}</div><div style="margin-top:6px;font-size:20px">🎮</div><div class="face">⚽</div><div class="nm">${esc(who().toUpperCase())}</div><div class="fs"><div><b>${d(s.g,s.m).toFixed(2)}</b>GPM</div><div><b>${d(s.a,s.m).toFixed(2)}</b>APM</div><div><b>${Math.round(d(s.w,s.m)*100)}%</b>WIN</div><div><b>${s.pa?Math.round(s.pm/s.pa*100):0}%</b>PAS</div><div><b>${s.sh?Math.round(s.sg/s.sh*100):0}%</b>CNV</div><div><b>${s.m}</b>MP</div></div><div style="position:absolute;bottom:42px;inset-inline:0;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px">FC27 CLUBS · ${s.src.toUpperCase()}</div>`}
+$('#cardPos').addEventListener('change',renderCard);$('#span').addEventListener('change',render);$('#who').addEventListener('change',render);
+function fillWho(){const cur=who(),names=[...new Set([ME,...matches.map(m=>m.player||ME)])].sort((a,b)=>a===ME?-1:b===ME?1:a.localeCompare(b));$('#who').innerHTML=names.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('');$('#mate').innerHTML='<option value="">Fill from a clubmate…</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('')}
+$('#mate').addEventListener('change',e=>{const n=e.target.value;if(!n)return;const keep=$('#who').value;$('#who').value=n;const s=mine();$('#who').value=keep;const f=$('#rivalForm');f.tag.value=n;f.m.value=s.m;f.r.value=s.r.toFixed(2);f.w.value=s.w;f.g.value=s.g;f.a.value=s.a;f.p.value=s.pa?`${s.pm}/${s.pa}`:'';f.s.value=s.sh?`${s.sg}/${s.sh}`:'';e.target.value='';if(!s.m)$('#h2h').innerHTML='<p class="muted">No logged matches for '+esc(n)+' in this time span.</p>';else f.requestSubmit()});
+const form=$('#matchForm');form.date.valueAsDate=new Date();
+form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form),n=k=>Math.max(0,+f.get(k)||0);const m={id:'m'+Date.now(),player:who(),score:'',opponent:'',date:f.get('date'),pos:f.get('pos'),res:f.get('res'),rating:Math.min(10,n('rating')),g:n('g'),a:n('a'),sh:n('sh'),sot:n('sot'),pm:n('pm'),pa:n('pa')};
+  if(m.sot>m.sh||m.g>m.sh&&m.sh>0){$('#formMsg').textContent='Check shots: on target can\u2019t exceed total.';return}
+  if(m.pm>m.pa){$('#formMsg').textContent='Passes made can\u2019t exceed attempted.';return}
+  matches.push(m);matches.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);$('#formMsg').textContent='✓ Match added';['g','a','sh','sot','pm','pa'].forEach(k=>form[k].value=0);form.rating.value='';render()});
+const COLS=['id','date','pos','res','rating','g','a','sh','sot','pm','pa','score','opponent'];
+$('#exportBtn').addEventListener('click',()=>{if(!matches.length){$('#formMsg').textContent='Nothing to export yet.';return}const csv=[COLS.join(','),...matches.map(m=>COLS.map(c=>m[c]).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fc27_matches.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('#importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(s=>s.trim());const have=new Set(matches.map(m=>m.id));let added=0,dup=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id)){dup++;return}have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);fillWho();$('#formMsg').textContent=`✓ Imported ${added} new matches${dup?` (${dup} already loaded)`:''}`;render();e.target.value=''})});
+$('#clearBtn').addEventListener('click',()=>{if(matches.length&&confirm('Clear all logged matches?')){matches=[];render()}});
+const parsePair=s=>{const m=String(s||'').match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null};
+$('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),R={tag:f.get('tag'),m:+f.get('m'),r:+f.get('r'),w:+f.get('w'),g:+f.get('g'),a:+f.get('a')},p=parsePair(f.get('p')),s=parsePair(f.get('s')),Me=mine();
+  const rows=[['AVG RATING',Me.r,R.r,2],['WIN %',Me.w/Me.m*100,R.w/R.m*100,1,'%'],['GOALS / MATCH',Me.g/Me.m,R.g/R.m,2],['ASSISTS / MATCH',Me.a/Me.m,R.a/R.m,2],['G+A / MATCH',(Me.g+Me.a)/Me.m,(R.g+R.a)/R.m,2]];
+  if(p&&p[1])rows.push(['PASS %',Me.pm/Me.pa*100,p[0]/p[1]*100,0,'%']);if(s&&s[1])rows.push(['SHOT CONVERSION',Me.sg/Me.sh*100,s[0]/s[1]*100,0,'%']);
+  let mw=0,rw=0;const body=rows.map(([l,a,b,d,u=''])=>{const A=a>b,B=b>a;mw+=A;rw+=B;return `<div class="a ${A?'win':''}">${a.toFixed(d)}${u}</div><div class="lbl">${l}</div><div class="${B?'win':''}">${b.toFixed(d)}${u}</div>`}).join('');
+  $('#h2h').innerHTML=`<div class="h2h"><div class="a head">${esc(who())}<div class="muted">${Me.m} matches · ${Me.src}</div></div><div class="lbl">VS</div><div class="head">${esc(R.tag)}<div class="muted">${R.m} matches · entered by you</div></div>${body}</div><div class="notice" style="text-align:center;font-size:15px">Categories won: <b style="color:var(--green)">${mw}</b> – <b>${rw}</b> · ${mw>rw?'🔥 '+esc(who())+' takes it':mw<rw?esc(R.tag)+' edges it':'Dead even'}${Math.min(Me.m,R.m)<10?' · small sample, take it with a grain of salt':''}</div>`});
+fillWho();render();animate();
+function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
+if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · club data through ${last}`:''}).catch(()=>{})}
+})();
+</script></body></html>
