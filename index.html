@@ -142,7 +142,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .spanLbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--muted)}
 @media(max-width:760px){
  .nav{padding:10px 12px 8px}
- nav{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:5px}
+ nav{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:5px}
  nav button{padding:8px 7px;font-size:11px;letter-spacing:.03em;white-space:nowrap}
  .hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"eye gauge" "name gauge" "badges badges";row-gap:4px;column-gap:10px;padding:14px}
  .heroText{display:contents}
@@ -167,8 +167,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero h1.whoWrap{font-size:clamp(18px,5.6vw,26px)}
 }
 @media(max-width:360px){.gauge{width:58px;height:58px}.gauge b{font-size:12px}}
-nav{flex:1 1 auto;display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:6px}
-nav button{width:100%;text-align:center}
+nav{flex:1 1 auto;display:grid !important;grid-template-columns:repeat(5,1fr) !important;gap:6px}
+nav button{width:100%;text-align:center;min-width:0}
 .vsGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .vs{text-align:center;min-width:0}
 .vsDial{--c:var(--green);width:100%;max-width:120px;aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#24302f 0)}
@@ -192,7 +192,7 @@ nav button{width:100%;text-align:center}
 .kitChips{display:inline-flex;gap:3px;margin-right:8px;vertical-align:1px}.kitChips i{width:10px;height:10px;border-radius:3px;border:1px solid #ffffff55;display:inline-block}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
-<nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="rankings">Rankings</button></nav></div></header>
+<nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="clubintel">Club Intel</button><button data-tab="rankings">Rankings</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="heroText"><div class="eyebrow"><span id="kitChips" class="kitChips"></span><span id="clubName" class="clubName">STICKY BOOTZ</span> · FC 27 Pro Clubs</div><h1 class="whoWrap"><select id="who" aria-label="Choose player"><option>that59FIFTYguy</option></select><span class="caret" aria-hidden="true">▾</span><span id="whoMeasure" aria-hidden="true"></span></h1>
 <div class="badges"><span class="badge">Xbox</span><span class="badge">Club rating <b id="bRating">1,523</b></span><span class="badge" id="bCur" hidden>Division <b></b></span><span class="badge">Best div <b id="bBest">2</b></span><span class="badge">Well Known</span><span class="badge pb" id="bPos" hidden></span><span class="badge pb" id="bMom" hidden></span></div></div>
@@ -238,7 +238,8 @@ nav button{width:100%;text-align:center}
 <article class="card wide"><h2>Match Rating Trend <span class="tag g">FROM YOUR LOG</span></h2><div id="ratingChart"></div></article>
 <article class="card"><h2>Rolling Form</h2><div id="rolling"></div></article>
 <article class="card wide"><h2>Goals + Assists per Match</h2><div id="gaChart"></div></article>
-<article class="card"><h2>Best Match</h2><div id="best"></div></article>
+<article class="card"><h2>Defensive Workload <span class="tag g">TACKLES</span></h2><div id="defensiveTrend"></div></article>
+  <article class="card"><h2>Best Match</h2><div id="best"></div></article>
 </div>
 
 <!-- COMPARE -->
@@ -262,10 +263,17 @@ nav button{width:100%;text-align:center}
 <!-- CARD -->
 <div class="section" id="card">
 <article class="card"><h2>Your Player Card <span class="tag g">SCREENSHOT ME</span></h2><div class="futWrap"><div class="fut" id="fut"></div></div></article>
-<article class="card wide"><h2>How the card works</h2><p class="muted">The big number is your average match rating × 10 (7.69 → 77). Stats come from your last-10 snapshot, and switch to your logged matches once you've added 5 or more.</p>
+<article class="card wide"><h2>Field Impact <span class="tag g">THIRDS · EVENT DATA</span></h2><div class="pitchLayout"><div class="pitch" role="img" aria-label="Pitch thirds: attacking, middle, defensive. No verified spatial event data yet."><div class="third">ATTACKING THIRD<strong>–</strong></div><div class="third">MIDDLE THIRD<strong>–</strong></div><div class="third">DEFENSIVE THIRD<strong>–</strong></div><div class="centerCircle"></div></div><div><div class="notice">Location-based match events are not in the current CSV. Zone percentages will appear only after EA event fields are verified and saved.</div><div id="fieldSummary"></div></div></div></article>
+  <article class="card wide"><h2>How the card works</h2><p class="muted">The big number is your average match rating × 10 (7.69 → 77). Stats come from your last-10 snapshot, and switch to your logged matches once you've added 5 or more.</p>
 <label class="muted">Card position <select id="cardPos" style="margin-inline-start:8px;padding:8px;border-radius:9px;background:#0d1418;color:#fff;border:1px solid #3c5046"><option>CAM</option><option>ST</option><option>CF</option><option>LW</option><option>RW</option><option>CM</option><option>CDM</option><option>CB</option><option>GK</option></select></label></article>
 </div>
 
+<div class="section" id="clubintel">
+<article class="card wide"><h2>Squad Chemistry <span class="tag g">SHARED MATCHES</span></h2><div id="chemistry"></div><p class="muted">Shared appearances and team results, not an EA chemistry rating.</p></article>
+<article class="card"><h2>Club Legacy <span class="tag g">SAVED HISTORY</span></h2><div id="legacy"></div></article>
+<article class="card wide"><h2>Rivals &amp; Rematches <span class="tag g">MATCH HISTORY</span></h2><div id="rivals"></div></article>
+<article class="card"><h2>Advanced Events <span class="tag">RESEARCH</span></h2><div class="muted">Pass direction, recoveries by pitch third and positioning require verified event fields. The existing saver does not retain them yet.</div></article>
+</div>
 <!-- RANKINGS -->
 <div class="section" id="rankings">
 <article class="card wide"><h2>Worldwide Player Rankings <span class="tag">DATA NEEDED</span></h2><div class="empty"><div style="font-size:42px">🌐</div><strong>Global leaderboard not connected</strong><div>Planned: filter by position, minimum matches, goals, assists and average rating. No invented percentiles.</div></div></article>
@@ -352,18 +360,39 @@ const all_=matches.length,aw=matches.filter(m=>m.res==='W').length,pv=all_?aw/al
   const gl=$('#goLog');if(gl)gl.addEventListener('click',()=>activate('log'));
   $('#logTable').innerHTML=matches.length?`<table class="table"><thead><tr><th>#</th><th>DATE</th><th>POS</th><th>RES</th><th>SCORE</th><th>RATING</th><th>G</th><th>A</th><th>SHOTS (ON)</th><th>PASSES</th><th></th></tr></thead><tbody>${matches.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.date)}</td><td>${esc(m.pos)}</td><td><span class="res ${m.res}">${m.res}</span></td><td>${esc(m.score||'')}${m.opponent?' vs '+esc(m.opponent):''}</td><td><b>${m.rating.toFixed(1)}</b></td><td>${m.g}</td><td>${m.a}</td><td>${m.sh}${m.sot===''?'':` (${m.sot})`}</td><td>${m.pm}/${m.pa}${m.pa?` · ${Math.round(m.pm/m.pa*100)}%`:''}</td><td><button class="ghost" style="padding:4px 9px" data-del="${esc(m.id)}" type="button">✕</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nothing logged yet.</p>';
   $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{matches=matches.filter(x=>x.id!==b.dataset.del);render()}));
-  if(!matches.length){['#ratingChart','#gaChart'].forEach(s=>$(s).innerHTML=emptyLog);$('#rolling').innerHTML='<p class="muted">Log at least 3 matches.</p>';$('#best').innerHTML='<p class="muted">Your top performance will show here.</p>'}
+  if(!matches.length){['#ratingChart','#gaChart'].forEach(s=>$(s).innerHTML=emptyLog);$('#rolling').innerHTML='<p class="muted">Log at least 3 matches.</p>';$('#defensiveTrend').innerHTML=emptyLog;$('#defensiveTrend').innerHTML=emptyLog;$('#best').innerHTML='<p class="muted">Your top performance will show here.</p>'}
   else{
     $('#ratingChart').innerHTML=lineChart(matches.map(m=>m.rating),matches.map(m=>m.date),10,'#83ed62');
     $('#gaChart').innerHTML=barChart();
     const last=k=>matches.slice(-k),avg=(a,f)=>a.reduce((s,m)=>s+f(m),0)/a.length;
-    const l5=last(5),all=matches;
+    const l5=last(5),all=matches;$('#defensiveTrend').innerHTML=lineChart(matches.map(m=>+m.tk||0),matches.map(m=>m.date),Math.max(2,...matches.map(m=>+m.tk||0)),'#83ed62');
     $('#rolling').innerHTML=`<div class="row"><span>Avg rating · last 5</span><b>${avg(l5,m=>m.rating).toFixed(2)}</b></div><div class="row"><span>Avg rating · all</span><b>${avg(all,m=>m.rating).toFixed(2)}</b></div><div class="row"><span>G+A / match · last 5</span><b>${avg(l5,m=>m.g+m.a).toFixed(2)}</b></div><div class="row"><span>Win rate · last 5</span><b>${(avg(l5,m=>m.res==='W'?1:0)*100).toFixed(0)}%</b></div><div class="row"><span>Form</span><b>${l5.map(m=>`<span class="res ${m.res}">${m.res}</span>`).join(' ')}</b></div><div class="row"><span>vs snapshot rating (7.69)</span><b style="color:${avg(all,m=>m.rating)>=7.69?'var(--green)':'var(--red)'}">${(avg(all,m=>m.rating)-7.69>=0?'+':'')+(avg(all,m=>m.rating)-7.69).toFixed(2)}</b></div>`;
     const b=[...matches].sort((x,y)=>y.rating-x.rating||(y.g+y.a)-(x.g+x.a))[0];
     $('#best').innerHTML=`<div class="big">${b.rating.toFixed(1)}</div><div class="muted">${esc(b.date)} · ${esc(b.pos)} · <span class="res ${b.res}">${b.res}</span></div><div class="row"><span>Goals</span><b>${b.g}</b></div><div class="row"><span>Assists</span><b>${b.a}</b></div><div class="row"><span>Shots</span><b>${b.sh}</b></div>`;
   }
-  }renderCard();vsSquad();playerBadges();
+    }renderCard();vsSquad();playerBadges();renderIntel();
 }
+  function matchKey(m){return String(m.id||'').split('-')[0]||String(m.date)+'|'+String(m.opponent)}
+  function renderIntel(){
+    const all=squadView(),selected=who().toLowerCase(),own=view(),groups={};
+    all.forEach(m=>{const k=matchKey(m);(groups[k]=groups[k]||[]).push(m)});
+    const shared={};
+    Object.values(groups).forEach(group=>{
+      if(!group.some(m=>(m.player||ME).toLowerCase()===selected))return;
+      group.forEach(m=>{const name=m.player||ME,k=name.toLowerCase();if(k===selected)return;
+        const o=shared[k]||(shared[k]={name,n:0,w:0,d:0,l:0});o.n++;o.w+=m.res==='W';o.d+=m.res==='D';o.l+=m.res==='L';});
+    });
+    const mates=Object.values(shared).sort((a,b)=>b.n-a.n);
+    $('#chemistry').innerHTML=mates.length?'<div class="intelList">'+mates.map(x=>`<div class="intelItem"><strong>${esc(x.name)}</strong><div class="row"><span>Shared matches</span><b>${x.n}</b></div><div class="row"><span>Team record together</span><b>${x.w}W · ${x.d}D · ${x.l}L</b></div><div class="row"><span>Win rate together</span><b>${Math.round(x.w/x.n*100)}%</b></div></div>`).join('')+'</div>':'<p class="muted">No shared appearances in this time span.</p>';
+    const games=Object.values(groups).map(g=>g[0]),W=games.filter(m=>m.res==='W').length,D=games.filter(m=>m.res==='D').length;
+    const playoffs=games.filter(m=>m.type==='playoff').length;
+    $('#legacy').innerHTML=`<div class="stats">${[['Matches saved',games.length],['Wins',W],['Draws',D]].map(([k,v])=>`<div class="stat"><strong>${v}</strong><small>${k}</small></div>`).join('')}</div><div class="row"><span>Playoff matches saved</span><b>${playoffs}</b></div><div class="row"><span>First saved match</span><b>${games.length?esc(games.map(m=>m.date).sort()[0].slice(0,10)):'–'}</b></div><p class="muted">Historical milestones cover saved matches only. EA playoff awards are not yet verified.</p>`;
+    const rivals={};games.forEach(m=>{const name=(m.opponent||'').trim();if(!name)return;const k=name.toLowerCase(),o=rivals[k]||(rivals[k]={name,n:0,w:0,d:0,l:0,last:''});o.n++;o.w+=m.res==='W';o.d+=m.res==='D';o.l+=m.res==='L';if(m.date>o.last)o.last=m.date});
+    const repeat=Object.values(rivals).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last));
+    $('#rivals').innerHTML=repeat.length?'<div class="intelList">'+repeat.map(o=>`<div class="intelItem"><strong>${esc(o.name)}</strong><div class="row"><span>Meetings</span><b>${o.n}</b></div><div class="row"><span>Record</span><b>${o.w}W · ${o.d}D · ${o.l}L</b></div><div class="row"><span>Last played</span><b>${esc(o.last.slice(0,10))}</b></div></div>`).join('')+'</div>':'<p class="muted">No opponent names saved for this time span.</p>';
+    const n=own.length,tk=own.reduce((t,m)=>t+(+m.tk||0),0),pm=own.reduce((t,m)=>t+m.pm,0),pa=own.reduce((t,m)=>t+m.pa,0);
+    $('#fieldSummary').innerHTML=n?`<div class="row"><span>Tackles made</span><b>${tk}</b></div><div class="row"><span>Tackles / match</span><b>${(tk/n).toFixed(2)}</b></div><div class="row"><span>Passes completed</span><b>${pm} / ${pa}</b></div><div class="row"><span>Pass completion</span><b>${pa?Math.round(pm/pa*100)+'%':'–'}</b></div>`:'<p class="muted">No matches in this time span.</p>';
+  }
 function playerBadges(){const L=view(),c={};L.forEach(m=>{if(m.pos)c[m.pos]=(c[m.pos]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];const bp=$('#bPos'),bm=$('#bMom');bp.hidden=!top;if(top)bp.innerHTML='Main pos <b>'+esc(top[0].slice(0,3))+'</b>';const mom=L.reduce((t,m)=>t+(m.mom?1:0),0);bm.hidden=!mom;bm.innerHTML='MOTM <b>×'+mom+'</b>'}
 function lum(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
 function applyClub(c){if(!c)return;if(c.name)$('#clubName').textContent=c.name.toUpperCase();
@@ -386,9 +415,9 @@ form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form)
   if(m.sot>m.sh||m.g>m.sh&&m.sh>0){$('#formMsg').textContent='Check shots: on target can\u2019t exceed total.';return}
   if(m.pm>m.pa){$('#formMsg').textContent='Passes made can\u2019t exceed attempted.';return}
   matches.push(m);matches.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);$('#formMsg').textContent='✓ Match added';['g','a','sh','sot','pm','pa'].forEach(k=>form[k].value=0);form.rating.value='';render()});
-const COLS=['id','date','pos','res','rating','g','a','sh','sot','pm','pa','score','opponent'];
+const COLS=['id','player','date','type','pos','res','rating','g','a','sh','sot','pm','pa','tackles','mom','score','opponent'];
 $('#exportBtn').addEventListener('click',()=>{if(!matches.length){$('#formMsg').textContent='Nothing to export yet.';return}const csv=[COLS.join(','),...matches.map(m=>COLS.map(c=>m[c]).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fc27_matches.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-$('#importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(s=>s.trim());const have=new Set(matches.map(m=>m.id));let added=0,dup=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id)){dup++;return}have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);fillWho();$('#formMsg').textContent=`✓ Imported ${added} new matches${dup?` (${dup} already loaded)`:''}`;render();e.target.value=''})});
+$('#importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(s=>s.trim());const have=new Set(matches.map(m=>m.id));let added=0,dup=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id)){dup++;return}have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,tackles:+o.tackles||0,mom:+o.mom||0,type:o.type||''});added++});matches.sort((a,b)=>a.date<b.date?-1:1);fillWho();$('#formMsg').textContent=`✓ Imported ${added} new matches${dup?` (${dup} already loaded)`:''}`;render();e.target.value=''})});
 $('#clearBtn').addEventListener('click',()=>{if(matches.length&&confirm('Clear all logged matches?')){matches=[];render()}});
 const parsePair=s=>{const m=String(s||'').match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null};
 $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),R={tag:f.get('tag'),m:+f.get('m'),r:+f.get('r'),w:+f.get('w'),g:+f.get('g'),a:+f.get('a')},p=parsePair(f.get('p')),s=parsePair(f.get('s')),Me=mine();
@@ -397,7 +426,7 @@ $('#rivalForm').addEventListener('submit',e=>{e.preventDefault();const f=new For
   let mw=0,rw=0;const body=rows.map(([l,a,b,d,u=''])=>{const A=a>b,B=b>a;mw+=A;rw+=B;return `<div class="a ${A?'win':''}">${a.toFixed(d)}${u}</div><div class="lbl">${l}</div><div class="${B?'win':''}">${b.toFixed(d)}${u}</div>`}).join('');
   $('#h2h').innerHTML=`<div class="h2h"><div class="a head">${esc(who())}<div class="muted">${Me.m} matches · ${Me.src}</div></div><div class="lbl">VS</div><div class="head">${esc(R.tag)}<div class="muted">${R.m} matches · entered by you</div></div>${body}</div><div class="notice" style="text-align:center;font-size:15px">Categories won: <b style="color:var(--green)">${mw}</b> – <b>${rw}</b> · ${mw>rw?'🔥 '+esc(who())+' takes it':mw<rw?esc(R.tag)+' edges it':'Dead even'}${Math.min(Me.m,R.m)<10?' · small sample, take it with a grain of salt':''}</div>`});
 fillWho();render();animate();setTimeout(fitWho,50);
-function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,mom:+o.mom||0});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
+function importText(t){const lines=t.trim().split(/\r?\n/),h=lines.shift().split(',').map(x=>x.trim());const have=new Set(matches.map(m=>m.id));let added=0;lines.forEach(l=>{const v=l.split(','),o={};h.forEach((k,i)=>o[k]=(v[i]||'').trim());if(!o.date)return;const id=o.id||('c'+o.date+o.rating+o.g+o.a);if(have.has(id))return;have.add(id);matches.push({id,player:o.player||ME,score:o.score||'',opponent:o.opponent||'',date:o.date,pos:o.pos||'ST',res:['W','D','L'].includes(o.res)?o.res:'D',rating:+o.rating||0,g:+o.g||0,a:+o.a||0,sh:+o.sh||0,sot:o.sot===''||o.sot==null?'':+o.sot,pm:+o.pm||0,pa:+o.pa||0,tk:+o.tackles||0,tackles:+o.tackles||0,mom:+o.mom||0,type:o.type||''});added++});matches.sort((a,b)=>a.date<b.date?-1:1);return added}
 if(location.protocol.startsWith('http')){fetch('fc27_matches.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!t)return;const n=importText(t);const q=new URLSearchParams(location.search).get('player');fillWho();if(q){const o=[...$('#who').options].find(x=>x.value.toLowerCase()===q.toLowerCase());if(o)$('#who').value=o.value}render();const last=matches.length?matches[matches.length-1].date:'';$('#formMsg').textContent=n?`✓ Loaded ${n} club match lines (latest ${last})`:'';$('#spanInfo').textContent+=last?` · updated ${last}`:''}).catch(()=>{})}
 })();
 </script></body></html>
