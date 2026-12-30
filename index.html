@@ -9,7 +9,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 .wrap{max-width:1360px;margin:auto;padding:0 24px}
 .top{border-bottom:1px solid var(--line);background:#0b1014e6;backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
 .nav{display:flex;align-items:center;gap:24px;min-height:70px;flex-wrap:wrap}
-.brand{font-weight:900;font-size:24px;letter-spacing:-1px}.brand span{color:var(--green);text-shadow:0 0 18px #83ed6299}.brand small{font-size:12px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-inline-start:6px}
+.brand{font-weight:900;font-style:italic;font-size:24px;letter-spacing:-1px}.brand span{font-weight:600;color:var(--green);text-shadow:0 0 18px #83ed6299}.brand small{font-size:12px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-inline-start:6px}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:none;color:var(--muted);border:0;padding:11px 15px;border-radius:9px;font-weight:600;transition:.2s}
 nav button:hover{color:#fff}nav button.active{color:var(--green);background:#1d3326;box-shadow:inset 0 0 0 1px #2f5a3c}
@@ -211,6 +211,7 @@ nav button{width:100%;text-align:center;min-width:0}
 .pitch .third strong{font-size:24px;color:#83ed62;line-height:1}
 .pitch .centerCircle{position:absolute;left:37%;top:41%;width:26%;aspect-ratio:1;border:1px solid #c5e9cd88;border-radius:50%;pointer-events:none;z-index:0}
 @media(max-width:560px){.pitchLayout{grid-template-columns:1fr;gap:12px}.pitch{max-width:200px;margin:0 auto}}
+.vsControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;font:12px ui-monospace,monospace;color:var(--muted)}.vsControls label{display:flex;align-items:center;gap:6px}.vsControls select{padding:7px;background:#0d1418;color:var(--text);border:1px solid #3c5046;border-radius:6px}.vsModes{display:flex;gap:4px;flex-wrap:wrap}.vsModes button{background:#0e1719;color:var(--muted);border:1px solid #3c5046;border-radius:7px;padding:8px 10px}.vsModes button.active{background:#203a2a;color:var(--green);border-color:var(--green)}.vsSub{overflow-wrap:anywhere}.vsDial.na .tick{display:none}@media(max-width:760px){.vsControls{gap:8px}.vsModes{width:100%}.vsModes button{flex:1;font-size:10px}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
 <nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card" aria-label="Pro Card"><span class="navLong">Pro Card</span><span class="navShort">Card</span></button><button data-tab="clubintel" aria-label="Club Intel"><span class="navLong">Club Intel</span><span class="navShort">Intel</span></button><button data-tab="rankings">Rankings</button></nav></div></header>
@@ -224,7 +225,7 @@ nav button{width:100%;text-align:center;min-width:0}
 <div class="section active" id="overview">
 <article class="card wide"><h2>Recent Form <span class="tag g">LIVE · LAST 10</span><span class="tag" id="logTag">0 SAVED</span></h2><div id="miniSummary"></div></article>
 <article class="card"><h2>Best Match</h2><div id="best"></div></article>
-<article class="card wide"><h2>Player vs Squad <span class="tag g">LIVE</span><span class="tag">SAME TIME SPAN</span></h2><div class="vsGrid" id="vsGrid"></div><p class="muted vsKey"><span class="kp"></span> player &nbsp; <span class="ks"></span> squad average &nbsp;·&nbsp; squad = every STICKY BOOTZ player's average in the saved matches</p></article>
+<article class="card wide"><h2>Player vs Squad <span class="tag g">LIVE</span><span class="tag">SAME TIME SPAN</span></h2><div class="vsControls"><div class="vsModes" role="group" aria-label="Comparison category"><button type="button" class="active" data-vsmode="balanced">Balanced</button><button type="button" data-vsmode="defending">Defending</button><button type="button" data-vsmode="attacking">Attacking</button></div><label>Comparison <select id="vsScope"><option value="shared">Same matches</option><option value="all">All matches</option></select></label><label><input type="checkbox" id="vsRole"> Same role</label></div><div class="vsGrid" id="vsGrid"></div><p class="muted vsKey" id="vsContext"></p><p class="muted vsKey"><span class="kp"></span> selected player &nbsp; <span class="ks"></span> other squad members' average · per-match rates where applicable</p></article>
 <article class="card"><h2>Club Career Summary <span class="tag g">VERIFIED SCREENSHOT</span></h2>
 <div class="stats"><div class="stat"><strong data-count="447">0</strong><small>Matches</small></div><div class="stat"><strong data-count="1201">0</strong><small>Goals scored</small></div><div class="stat"><strong data-count="1246">0</strong><small>Conceded</small></div><div class="stat"><strong data-count="193" style="color:var(--green)">0</strong><small>Wins</small></div><div class="stat"><strong data-count="50" style="color:var(--gold)">0</strong><small>Draws</small></div><div class="stat"><strong data-count="204" style="color:var(--red)">0</strong><small>Losses</small></div></div>
 <div class="row"><span>Win rate</span><b>43.2%</b></div><div class="meter"><i data-w="43.2"></i></div>
@@ -331,24 +332,41 @@ function barChart(){
 const emptyLog='<div class="empty"><div style="font-size:40px">📈</div><strong>No matches logged yet</strong><div>New games load automatically once the club match saver picks them up.</div></div>';
 function fitWho(){const m=$('#whoMeasure'),w=$('#who');m.textContent=w.value;w.style.width=(m.offsetWidth+6)+'px'}
 window.addEventListener('resize',fitWho);
-function vsSquad(){
-  const all=squadView(),me=who().toLowerCase(),by={};all.forEach(m=>{const k=(m.player||ME).toLowerCase();(by[k]=by[k]||[]).push(m)});
-  const gf=m=>{const x=String(m.score||'').split('-');return x.length===2?+x[0]||0:0};
-  const metrics=[
-   {k:'Avg rating',f:L=>L.reduce((t,m)=>t+m.rating,0)/L.length,max:10,fmt:v=>v.toFixed(2)},
-   {k:'Goal involvement',sub:'share of team goals',f:L=>{const tg=L.reduce((t,m)=>t+gf(m),0);return tg?L.reduce((t,m)=>t+m.g+m.a,0)/tg*100:null},max:100,fmt:v=>Math.round(v)+'%'},
-   {k:'Pass completion',f:L=>{const a=L.reduce((t,m)=>t+m.pa,0);return a?L.reduce((t,m)=>t+m.pm,0)/a*100:null},max:100,fmt:v=>Math.round(v)+'%'},
-   {k:'Shot conversion',f:L=>{const a=L.reduce((t,m)=>t+m.sh,0);return a?L.reduce((t,m)=>t+m.g,0)/a*100:null},max:100,fmt:v=>Math.round(v)+'%'},
-   {k:'Tackles / match',f:L=>L.reduce((t,m)=>t+(m.tk||0),0)/L.length,max:null,fmt:v=>v.toFixed(1)},
-   {k:'Man of the Match',sub:'% of games',f:L=>L.reduce((t,m)=>t+(m.mom?1:0),0)/L.length*100,max:100,fmt:v=>Math.round(v)+'%'}];
-  const mine_=by[me]||[];
-  if(!mine_.length){$('#vsGrid').innerHTML='<div class="empty" style="grid-column:1/-1;min-height:140px"><strong>No saved matches for this player</strong><div>Try another time span.</div></div>';return}
-  $('#vsGrid').innerHTML=metrics.map(M=>{
-    const pv=M.f(mine_),sq=Object.values(by).map(M.f).filter(v=>v!=null&&isFinite(v)),sv=sq.length?sq.reduce((a,b)=>a+b,0)/sq.length:null;
-    if(pv==null||!isFinite(pv))return `<div class="vs"><div class="vsDial na"><div><b>–</b></div></div><div class="vsLbl">${M.k}</div><div class="vsSub">not enough data</div></div>`;
-    const max=M.max||Math.max(pv,sv||0,0.1)*1.4,pp=Math.min(pv/max*100,100),sp=sv==null?null:Math.min(sv/max*100,100),d=sv==null?0:pv-sv,up=d>=0;
-    return `<div class="vs"><div class="vsDial ${up?'up':'down'}" style="--p:${pp};--s:${sp??-10}"><i class="tick"></i><div><b>${M.fmt(pv)}</b><small>${sv==null?'':'squad '+M.fmt(sv)}</small></div></div><div class="vsLbl">${M.k}</div><div class="vsSub ${sv==null?'':up?'pos':'neg'}">${sv==null?(M.sub||''):(up?'▲ ':'▼ ')+(M.max===100?Math.round(Math.abs(d))+' pts':M.fmt(Math.abs(d)))+' vs squad'}</div></div>`}).join('');
-}
+  let vsMode='balanced';
+  const vsSum=(L,f)=>L.reduce((a,m)=>a+f(m),0);
+  const vsRate=(L,f)=>L.length?vsSum(L,f)/L.length:null;
+  const vsPct=(L,a,b)=>{const d=vsSum(L,b);return d?vsSum(L,a)/d*100:null};
+  const vsRoles={ST:'ATT',CF:'ATT',LW:'ATT',RW:'ATT',CAM:'MID',CM:'MID',CDM:'MID',LM:'MID',RM:'MID',LB:'DEF',RB:'DEF',CB:'DEF',LWB:'DEF',RWB:'DEF',GK:'GK'};
+  function vsSquad(){
+    const all=squadView(),me=who().toLowerCase(),own=all.filter(m=>(m.player||ME).toLowerCase()===me),scope=$('#vsScope').value,roleOnly=$('#vsRole').checked;
+    const ids=new Set(own.map(matchKey)),counts={};own.forEach(m=>{const r=vsRoles[String(m.pos||'').toUpperCase()]||'OTHER';counts[r]=(counts[r]||0)+1});
+    const role=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'OTHER';
+    const by={};all.forEach(m=>{const k=(m.player||ME).toLowerCase();if(k===me)return;if(scope==='shared'&&!ids.has(matchKey(m)))return;if(roleOnly&&(vsRoles[String(m.pos||'').toUpperCase()]||'OTHER')!==role)return;(by[k]=by[k]||[]).push(m)});
+    const fmt2=v=>v.toFixed(2),fmt1=v=>v.toFixed(1),fmtP=v=>Math.round(v)+'%';
+    const rating={k:'Avg rating',f:L=>vsRate(L,m=>m.rating),max:10,fmt:fmt2};
+    const pass={k:'Pass completion',f:L=>vsPct(L,m=>m.pm,m=>m.pa),max:100,fmt:fmtP};
+    const tackles={k:'Tackles / match',f:L=>L.some(m=>m.tk!=null||m.tackles!=null)?vsRate(L,m=>+(m.tk??m.tackles)||0):null,fmt:fmt2};
+    const ga={k:'G+A / match',f:L=>vsRate(L,m=>m.g+m.a),fmt:fmt2};
+    const win={k:'Win rate',f:L=>vsRate(L,m=>m.res==='W'?100:0),max:100,fmt:fmtP};
+    const mom={k:'MOTM rate',f:L=>L.some(m=>m.mom!=null)?vsRate(L,m=>m.mom?100:0):null,max:100,fmt:fmtP};
+    const goal={k:'Goals / match',f:L=>vsRate(L,m=>m.g),fmt:fmt2};
+    const assist={k:'Assists / match',f:L=>vsRate(L,m=>m.a),fmt:fmt2};
+    const shot={k:'Shot conversion',f:L=>vsPct(L,m=>m.g,m=>m.sh),max:100,fmt:fmtP};
+    const sot={k:'Shots on target',sub:'per match',f:L=>L.every(m=>m.sot!==''&&m.sot!=null)?vsRate(L,m=>+m.sot):null,fmt:fmt2};
+    const unavailable=k=>({k,f:()=>null,fmt:fmt1,sub:'Requires verified EA event data'});
+    const sets={balanced:[rating,ga,pass,tackles,win,mom],defending:[tackles,unavailable('Interceptions'),unavailable('Tackle success'),unavailable('Possession won'),unavailable('Forward passes'),unavailable('Blocked crosses')],attacking:[goal,assist,ga,shot,sot,unavailable('Second assists')]};
+    const peers=Object.values(by),peerRows=peers.reduce((n,L)=>n+L.length,0);
+    $('#vsContext').textContent=`${own.length} player appearances · ${peers.length} other player${peers.length===1?'':'s'} (${peerRows} appearances) · ${scope==='shared'?'shared matches':'selected time span'} · main role ${role}${roleOnly?' · same-role peers only':''}. Unavailable fields are not estimated.`;
+    if(!own.length){$('#vsGrid').innerHTML='<div class="empty" style="grid-column:1/-1"><strong>No saved matches for this player</strong></div>';return}
+    $('#vsGrid').innerHTML=sets[vsMode].map(M=>{
+      const pv=M.f(own),vals=peers.map(M.f).filter(v=>v!=null&&Number.isFinite(v)),sv=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+      if(pv==null||!Number.isFinite(pv))return `<div class="vs"><div class="vsDial na"><div><b>–</b></div></div><div class="vsLbl">${M.k}</div><div class="vsSub">${M.sub||'Not available'}</div></div>`;
+      const max=M.max||Math.max(pv,sv||0,.1)*1.35,pp=Math.min(100,pv/max*100),sp=sv==null?-10:Math.min(100,sv/max*100),d=sv==null?0:pv-sv,up=d>=0;
+      return `<div class="vs"><div class="vsDial ${sv==null?'':' '+(up?'up':'down')}" style="--p:${pp};--s:${sp}">${sv==null?'':'<i class="tick"></i>'}<div><b>${M.fmt(pv)}</b><small>${sv==null?'no peer data':'squad '+M.fmt(sv)}</small></div></div><div class="vsLbl">${M.k}</div><div class="vsSub ${sv==null?'':up?'pos':'neg'}">${sv==null?(M.sub||'No eligible peers'):(up?'▲ ':'▼ ')+(M.max===100?Math.abs(d).toFixed(0)+' pts':M.fmt(Math.abs(d)))+' vs squad'}</div></div>`;
+    }).join('');
+  }
+  $$('[data-vsmode]').forEach(b=>b.addEventListener('click',()=>{vsMode=b.dataset.vsmode;$$('[data-vsmode]').forEach(x=>x.classList.toggle('active',x===b));vsSquad()}));
+  $('#vsScope').addEventListener('change',vsSquad);$('#vsRole').addEventListener('change',vsSquad);
 function render(){
   fitWho();
   const all=matches,matches_=view();$('#spanInfo').textContent=all.length?`${matches_.length} of ${all.length} matches in view`:'';{const matches=matches_;
