@@ -202,21 +202,13 @@ nav button{width:100%;text-align:center}
 <div class="grid">
 <!-- OVERVIEW -->
 <div class="section active" id="overview">
-<article class="card"><h2>Recent Form <span class="tag g">LIVE · LAST 10</span><span class="tag" id="logTag">0 SAVED</span></h2><div id="miniSummary"></div></article>
+<article class="card wide"><h2>Recent Form <span class="tag g">LIVE · LAST 10</span><span class="tag" id="logTag">0 SAVED</span></h2><div id="miniSummary"></div></article>
 <article class="card wide"><h2>Player vs Squad <span class="tag g">LIVE</span><span class="tag">SAME TIME SPAN</span></h2><div class="vsGrid" id="vsGrid"></div><p class="muted vsKey"><span class="kp"></span> player &nbsp; <span class="ks"></span> squad average &nbsp;·&nbsp; squad = every STICKY BOOTZ player's average in the saved matches</p></article>
 <article class="card"><h2>Club Career Summary <span class="tag g">VERIFIED SCREENSHOT</span></h2>
 <div class="stats"><div class="stat"><strong data-count="447">0</strong><small>Matches</small></div><div class="stat"><strong data-count="1201">0</strong><small>Goals scored</small></div><div class="stat"><strong data-count="1246">0</strong><small>Conceded</small></div><div class="stat"><strong data-count="193" style="color:var(--green)">0</strong><small>Wins</small></div><div class="stat"><strong data-count="50" style="color:var(--gold)">0</strong><small>Draws</small></div><div class="stat"><strong data-count="204" style="color:var(--red)">0</strong><small>Losses</small></div></div>
 <div class="row"><span>Win rate</span><b>43.2%</b></div><div class="meter"><i data-w="43.2"></i></div>
 <div class="row"><span>Goal difference</span><b style="color:var(--red)">-45</b></div><div class="row"><span>Goals / match</span><b>2.69</b></div><div class="row"><span>Conceded / match</span><b>2.79</b></div>
 <div class="notice">These are your CLUB totals, not individual player career totals.</div></article>
-<article class="card"><h2>Recent Player Form <span class="tag g">SCREENSHOT</span></h2><div class="big">7.69</div><div class="muted">Average rating · last 10 matches</div>
-<div class="row"><span>Goals</span><b>3</b></div><div class="row"><span>Assists</span><b>6</b></div><div class="row"><span>Goal contributions</span><b>9</b></div><div class="row"><span>Wins</span><b>4 / 10</b></div>
-<div class="row"><span>Pass completion</span><b>170 / 265 · 64%</b></div><div class="meter"><i data-w="64"></i></div>
-<div class="row"><span>Shots converted</span><b>3 / 13 · 23%</b></div><div class="meter"><i data-w="23"></i></div></article>
-
-<article class="card wide"><h2>Performance Snapshot <span class="tag">PER MATCH · LAST 10</span></h2>
-<div class="stats"><div class="stat"><strong>0.30</strong><small>Goals</small></div><div class="stat"><strong>0.60</strong><small>Assists</small></div><div class="stat"><strong style="color:var(--green)">0.90</strong><small>G+A</small></div></div>
-<p class="muted">Assist-heavy profile: you set up twice as many goals as you score in this sample.</p></article>
 <article class="card"><h2>Data Connections</h2><div class="row"><span>Club snapshot</span><b style="color:var(--green)">Loaded</b></div><div class="row"><span>Recent player snapshot</span><b style="color:var(--green)">Loaded</b></div><div class="row"><span>Manual match log</span><b style="color:var(--green)">Active</b></div><div class="row"><span>Live EA integration</span><b>Not connected</b></div><div class="row"><span>Global rankings</span><b>Not connected</b></div></article>
 </div>
 
@@ -333,9 +325,30 @@ function render(){
   const all=matches,matches_=view();$('#spanInfo').textContent=all.length?`${matches_.length} of ${all.length} matches in view`:'';{const matches=matches_;
   $('#logTag').textContent=matches.length+' SAVED';
   const tot=matches.reduce((o,m)=>(o.g+=m.g,o.a+=m.a,o.r+=m.rating,o.w+=m.res==='W'?1:0,o),{g:0,a:0,r:0,w:0});
-  {const L=matches.slice(-10),n=L.length,sum=f=>L.reduce((t,m)=>t+f(m),0);const W=sum(m=>m.res==='W'?1:0),D=sum(m=>m.res==='D'?1:0),Lo=n-W-D,pm=sum(m=>m.pm),pa=sum(m=>m.pa),g=sum(m=>m.g),a=sum(m=>m.a),sh=sum(m=>m.sh);
-  $('#miniSummary').innerHTML=n?`<div class="big">${(sum(m=>m.rating)/n).toFixed(2)}</div><div class="muted">Average rating · last ${n} match${n>1?'es':''}</div><div class="row"><span>Form</span><b>${L.slice(-5).map(m=>`<span class="res ${m.res}">${m.res}</span>`).join(' ')}</b></div><div class="row"><span>Record</span><b>${W}W · ${D}D · ${Lo}L</b></div><div class="row"><span>Goals · Assists</span><b>${g} · ${a}</b></div><div class="row"><span>G+A / match</span><b>${((g+a)/n).toFixed(2)}</b></div><div class="row"><span>Pass completion</span><b>${pa?Math.round(pm/pa*100)+'%':'–'}</b></div><div class="row"><span>Shots converted</span><b>${sh?`${g} / ${sh} · ${Math.round(g/sh*100)}%`:'–'}</b></div>`:`<div class="empty" style="min-height:200px"><div style="font-size:38px">📈</div><strong>No matches yet</strong><div>New games load automatically from the club match saver.</div></div>`;
-  const all_=matches.length,aw=matches.filter(m=>m.res==='W').length,pv=all_?aw/all_*100:0;$('#pGauge').style.setProperty('--p',pv);$('#pGaugeVal').textContent=all_?pv.toFixed(0)+'%':'–';}
+  {const L=matches.slice(-10),n=L.length,sum=f=>L.reduce((t,m)=>t+f(m),0);
+    const W=sum(m=>m.res==='W'?1:0),D=sum(m=>m.res==='D'?1:0),Lo=n-W-D;
+    const pm=sum(m=>m.pm),pa=sum(m=>m.pa),g=sum(m=>m.g),a=sum(m=>m.a),sh=sum(m=>m.sh);
+    const knownSot=L.filter(m=>m.sot!==''&&m.sot!=null&&Number.isFinite(+m.sot));
+    const sot=knownSot.reduce((t,m)=>t+(+m.sot),0);
+    const tackles=L.reduce((t,m)=>t+(+m.tk||0),0),mom=L.reduce((t,m)=>t+(m.mom?1:0),0);
+    const row=(label,value)=>`<div class="row"><span>${label}</span><b>${value}</b></div>`;
+    const metric=(label,value)=>`<div class="stat"><strong>${value}</strong><small>${label}</small></div>`;
+    $('#miniSummary').innerHTML=n?`<div class="big">${(sum(m=>m.rating)/n).toFixed(2)}</div>
+      <div class="muted">Average rating · last ${n} match${n>1?'es':''}</div>
+      ${row('Form',L.slice(-5).map(m=>`<span class="res ${m.res}">${m.res}</span>`).join(' '))}
+      ${row('Record',`${W}W · ${D}D · ${Lo}L`)}
+      ${row('Wins',`${W} / ${n} · ${Math.round(W/n*100)}%`)}
+      <div class="stats formStats">${metric('Goals',g)}${metric('Assists',a)}${metric('G+A',g+a)}</div>
+      <div class="stats formStats">${metric('Goals / match',(g/n).toFixed(2))}${metric('Assists / match',(a/n).toFixed(2))}${metric('G+A / match',((g+a)/n).toFixed(2))}</div>
+      ${row('Pass completion',pa?`${pm} / ${pa} · ${Math.round(pm/pa*100)}%`:'–')}
+      ${pa?`<div class="meter"><i style="width:${Math.min(100,pm/pa*100)}%"></i></div>`:''}
+      ${row('Shots converted',sh?`${g} / ${sh} · ${Math.round(g/sh*100)}%`:'–')}
+      ${sh?`<div class="meter"><i style="width:${Math.min(100,g/sh*100)}%"></i></div>`:''}
+      ${knownSot.length===n?row('Shots on target',`${sot} / ${sh}${sh?` · ${Math.round(sot/sh*100)}%`:''}`):knownSot.length?row('Shots on target',`${sot} across ${knownSot.length} of ${n} matches`):''}
+      ${L.some(m=>m.tk!=null)?row('Tackles',`${tackles} · ${(tackles/n).toFixed(2)} / match`):''}
+      ${L.some(m=>m.mom!=null)?row('Man of the Match',`${mom} / ${n}`):''}`:
+      `<div class="empty" style="min-height:200px"><strong>No matches yet</strong><div>New games load automatically from the club match saver.</div></div>`;
+const all_=matches.length,aw=matches.filter(m=>m.res==='W').length,pv=all_?aw/all_*100:0;$('#pGauge').style.setProperty('--p',pv);$('#pGaugeVal').textContent=all_?pv.toFixed(0)+'%':'–';}
   const gl=$('#goLog');if(gl)gl.addEventListener('click',()=>activate('log'));
   $('#logTable').innerHTML=matches.length?`<table class="table"><thead><tr><th>#</th><th>DATE</th><th>POS</th><th>RES</th><th>SCORE</th><th>RATING</th><th>G</th><th>A</th><th>SHOTS (ON)</th><th>PASSES</th><th></th></tr></thead><tbody>${matches.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.date)}</td><td>${esc(m.pos)}</td><td><span class="res ${m.res}">${m.res}</span></td><td>${esc(m.score||'')}${m.opponent?' vs '+esc(m.opponent):''}</td><td><b>${m.rating.toFixed(1)}</b></td><td>${m.g}</td><td>${m.a}</td><td>${m.sh}${m.sot===''?'':` (${m.sot})`}</td><td>${m.pm}/${m.pa}${m.pa?` · ${Math.round(m.pm/m.pa*100)}%`:''}</td><td><button class="ghost" style="padding:4px 9px" data-del="${esc(m.id)}" type="button">✕</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Nothing logged yet.</p>';
   $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{matches=matches.filter(x=>x.id!==b.dataset.del);render()}));
