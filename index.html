@@ -191,18 +191,19 @@ nav button{width:100%;text-align:center;min-width:0}
 @media(max-width:760px){.badge{padding:6px 4px !important;font-size:9.5px !important}}
 .kitChips{display:inline-flex;gap:3px;margin-right:8px;vertical-align:1px}.kitChips i{width:10px;height:10px;border-radius:3px;border:1px solid #ffffff55;display:inline-block}
 
-/* FC27 hero hierarchy */
+.navShort{display:none}
+@media(max-width:760px){.navLong{display:none}.navShort{display:inline}}
 .clubPill{display:inline-flex;align-items:center;max-width:100%;padding:7px 13px;background:#070b0d;border:1px solid var(--kit1,#3f6a4c);border-radius:999px;box-shadow:inset 0 0 0 1px #ffffff09,0 3px 14px #0007;line-height:1.25}
-.clubPill .clubName{overflow-wrap:anywhere}
-.clubPill .kitChips{margin-right:7px}
+.clubPill .clubName{font-size:clamp(13px,1.3vw,18px);font-weight:900;letter-spacing:.07em;overflow-wrap:anywhere}
+.clubPill .kitChips{gap:1px;margin-right:6px;align-items:center;vertical-align:middle}
+.clubPill .kitChips i{width:3.5px;height:12px;border-radius:1px;border:0;flex:0 0 3.5px}
 .badges{display:flex!important;flex-direction:column;align-items:stretch;gap:6px!important;overflow:visible!important}
 .badgeRow{display:flex;gap:6px;width:100%;min-width:0}
 .badgeRow .badge{min-width:0;max-width:none;flex:1 1 0!important;display:flex;align-items:center;justify-content:center;gap:5px;white-space:normal;text-align:center}
 .badgeRow .badge[hidden]{display:none!important}
 .personalBadges .badge{border-color:#3f6a4c}
 .clubBadges .badge{border-color:var(--kit1,#3f6a4c)}
-@media(max-width:760px){.clubPill{padding:5px 9px}.badgeRow{gap:5px}.badgeRow .badge{font-size:9px!important;padding:6px 3px!important;letter-spacing:0!important}}
-/* Restored field pitch */
+@media(max-width:760px){.clubPill{padding:5px 9px}.clubPill .clubName{font-size:13px}.badgeRow{gap:5px}.badgeRow .badge{font-size:9px!important;padding:6px 3px!important;letter-spacing:0!important}}
 .pitchLayout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:20px;align-items:start}
 .pitch{width:100%;aspect-ratio:2/3;position:relative;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));border:2px solid #a2d7af;border-radius:4px;overflow:hidden;background:#174c32;color:#e9fff0;isolation:isolate}
 .pitch .third{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;text-align:center;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;border-bottom:1px solid #b2d6bb99;background:#ffffff08;position:relative;z-index:1;padding:8px 4px}
@@ -212,14 +213,10 @@ nav button{width:100%;text-align:center;min-width:0}
 @media(max-width:560px){.pitchLayout{grid-template-columns:1fr;gap:12px}.pitch{max-width:200px;margin:0 auto}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="brand">FC<span>27</span><small>CLUBS STATS HUB</small></div>
-<nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card">Player Card</button><button data-tab="clubintel">Club Intel</button><button data-tab="rankings">Rankings</button></nav></div></header>
+<nav aria-label="Main navigation"><button class="active" data-tab="overview">Summary</button><button data-tab="trends">Trends</button><button data-tab="card" aria-label="Pro Card"><span class="navLong">Pro Card</span><span class="navShort">Card</span></button><button data-tab="clubintel" aria-label="Club Intel"><span class="navLong">Club Intel</span><span class="navShort">Intel</span></button><button data-tab="rankings">Rankings</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="heroText"><div class="eyebrow"><span class="clubPill"><span id="kitChips" class="kitChips"></span><span id="clubName" class="clubName">STICKY BOOTZ</span></span></div><h1 class="whoWrap"><select id="who" aria-label="Choose player"><option>that59FIFTYguy</option></select><span class="caret" aria-hidden="true">▾</span><span id="whoMeasure" aria-hidden="true"></span></h1>
-<div class="badges">
-<div class="badgeRow personalBadges" aria-label="Player badges"><span class="badge">Xbox</span><span class="badge pb" id="bPos" hidden></span><span class="badge pb" id="bMom" hidden></span></div>
-<div class="badgeRow clubBadges" aria-label="Club badges"><span class="badge">Club rating <b id="bRating">1,523</b></span><span class="badge" id="bCur" hidden>Division <b></b></span><span class="badge">Best div <b id="bBest">2</b></span><span class="badge">Well Known</span></div>
-</div></div>
-<div class="heroRight"><div class="gauge pg" style="--p:0" id="pGauge"><div><b id="pGaugeVal">–</b><small>PLAYER WIN</small></div></div><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN</small></div></div></div></section>
+<div class="badges"><div class="badgeRow personalBadges"><span class="badge">Xbox</span><span class="badge pb" id="bPos" hidden></span><span class="badge pb" id="bMom" hidden></span></div><div class="badgeRow clubBadges"><span class="badge">Club rating <b id="bRating">1,523</b></span><span class="badge" id="bCur" hidden>Division <b></b></span><span class="badge">Best div <b id="bBest">2</b></span><span class="badge">Well Known</span></div></div></div><div class="heroRight"><div class="gauge pg" style="--p:0" id="pGauge"><div><b id="pGaugeVal">–</b><small>PLAYER WIN</small></div></div><div class="gauge" style="--p:0" id="gauge"><div><b id="gaugeVal">0%</b><small>CLUB WIN</small></div></div></div></section>
 
 <div class="span"><span class="spanLbl">Time span</span><select id="span"><option value="all">All logged</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="season">Since Sep 1</option></select><span class="muted" id="spanInfo"></span></div>
 <div class="grid">
