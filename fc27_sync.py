@@ -45,7 +45,7 @@ except Exception:
     pass
 
 COLS = ["id", "player", "date", "type", "pos", "res", "rating", "g", "a", "sh", "sot", "pm", "pa",
-        "tackles", "mom", "score", "opponent"]
+        "tackles", "mom", "score", "opponent", "tackles_won", "interceptions", "blocked_crosses", "recover_def", "recover_mid", "recover_att"]
 
 def log(msg):
     line = f"{datetime.now():%Y-%m-%d %H:%M} {msg}"
@@ -220,6 +220,23 @@ def main():
             json.dump(raw_events, f, indent=1, ensure_ascii=False)
         os.replace(tmp_events, events_path)
         log(f"Raw EA event aggregates preserved for {len(raw_events)} player-match records (unverified mappings).")
+    # Community-decoded counters; treat as provisional pending match-by-match validation.
+    event_codes = {"tackles_won": "0", "interceptions": "6", "blocked_crosses": "156",
+                   "recover_def": "108", "recover_mid": "109", "recover_att": "110"}
+    for rid, row in rows.items():
+        source = raw_events.get(rid)
+        if not source:
+            continue  # Keep historical blanks as unknown, never as zero.
+        values = {}
+        for packed in source.get("aggregates", {}).values():
+            if not isinstance(packed, str): continue
+            for part in packed.split(","):
+                try:
+                    key, value = part.split(":", 1)
+                    values[key] = values.get(key, 0) + int(value)
+                except (ValueError, TypeError): pass
+        for column, code in event_codes.items():
+            row[column] = values.get(code, 0)
     ordered = sorted(rows.values(), key=lambda r: r["date"])
     tmp = CSV_PATH + ".tmp"
     with open(tmp, "w", newline="") as f:
