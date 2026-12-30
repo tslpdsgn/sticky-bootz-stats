@@ -160,6 +160,14 @@ def main():
         log(f"Club info skipped: {e}")
     rows = load_existing()
     added = 0
+    # Preserve original EA event aggregates for later validation, without guessing their meaning.
+    events_path = os.path.join(HERE, "fc27_raw_events.json")
+    try:
+        with open(events_path, encoding="utf-8") as f:
+            raw_events = json.load(f)
+        if not isinstance(raw_events, dict): raw_events = {}
+    except (FileNotFoundError, ValueError):
+        raw_events = {}
     for mtype in MATCH_TYPES:
         matches = get("clubs/matches", clubIds=club_id, matchType=mtype, maxResultCount=10) or []
         for m in matches:
@@ -172,6 +180,10 @@ def main():
               if not name or (not ALL_CLUBMATES and name.lower() != GAMERTAG.lower()):
                   continue
               rid = f"{mid}-{name.lower()}"
+              event_fields = {k: v for k, v in me.items() if k.startswith("match_event_aggregate_")}
+              if event_fields:
+                  raw_events[rid] = {"matchId": mid, "player": name, "type": mtype,
+                                     "aggregates": event_fields}
               if rid in rows:
                   continue
               clubs = m.get("clubs") or {}
@@ -202,6 +214,12 @@ def main():
                   "opponent": ((opp.get("details") or {}).get("name") or "").replace(",", " "),
               }
               added += 1
+    if raw_events:
+        tmp_events = events_path + ".tmp"
+        with open(tmp_events, "w", encoding="utf-8") as f:
+            json.dump(raw_events, f, indent=1, ensure_ascii=False)
+        os.replace(tmp_events, events_path)
+        log(f"Raw EA event aggregates preserved for {len(raw_events)} player-match records (unverified mappings).")
     ordered = sorted(rows.values(), key=lambda r: r["date"])
     tmp = CSV_PATH + ".tmp"
     with open(tmp, "w", newline="") as f:

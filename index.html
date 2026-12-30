@@ -392,8 +392,11 @@ function render(){
       ${row('Shots converted',sh?`${g} / ${sh} · ${Math.round(g/sh*100)}%`:'–')}
       ${sh?`<div class="meter"><i style="width:${Math.min(100,g/sh*100)}%"></i></div>`:''}
       ${knownSot.length===n?row('Shots on target',`${sot} / ${sh}${sh?` · ${Math.round(sot/sh*100)}%`:''}`):knownSot.length?row('Shots on target',`${sot} across ${knownSot.length} of ${n} matches`):''}
-      ${L.some(m=>m.tk!=null)?row('Tackles',`${tackles} · ${(tackles/n).toFixed(2)} / match`):''}
-      ${L.some(m=>m.mom!=null)?row('Man of the Match',`${mom} / ${n}`):''}`:
+        <div class="notice" style="margin-top:18px"><b>DEFENSIVE IMPACT</b> · LAST ${n} MATCHES</div>
+        <div class="stats formStats">${metric('Tackles made',L.some(m=>m.tk!=null)?tackles:'–')}${metric('Tackles / match',L.some(m=>m.tk!=null)?(tackles/n).toFixed(2):'–')}${metric('Best tackle match',L.some(m=>m.tk!=null)?Math.max(...L.map(m=>+m.tk||0)):'–')}</div>
+        ${row('Interceptions','Awaiting verified event data')}
+        ${row('Tackles won / lost','Awaiting verified event data')}
+        ${row('Blocks & possession recoveries','Awaiting verified event data')}      ${L.some(m=>m.mom!=null)?row('Man of the Match',`${mom} / ${n}`):''}`:
       `<div class="empty" style="min-height:200px"><strong>No matches yet</strong><div>New games load automatically from the club match saver.</div></div>`;
 const all_=matches.length,aw=matches.filter(m=>m.res==='W').length,pv=all_?aw/all_*100:0;$('#pGauge').style.setProperty('--p',pv);$('#pGaugeVal').textContent=all_?pv.toFixed(0)+'%':'–';}
   const gl=$('#goLog');if(gl)gl.addEventListener('click',()=>activate('log'));
